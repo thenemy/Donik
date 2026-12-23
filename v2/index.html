@@ -62,6 +62,8 @@ textarea:focus-visible,.lang button:focus-visible,.step button:focus-visible{out
 .step output{min-width:3.6rem;text-align:center;font:400 2rem/1 'Forum',Georgia,serif;font-variant-numeric:lining-nums;color:var(--rose)}
 #foot{display:grid;justify-items:center;gap:.4rem}
 .lang{display:flex;justify-content:center;align-items:center;gap:.2rem}.lang button{font:inherit;font-size:1rem;color:inherit;background:none;border:0;min-height:44px;min-width:44px;padding:0 .7rem;cursor:pointer;text-underline-offset:.35em}.lang [data-l][aria-pressed=true]{color:var(--rose);text-decoration:underline}
+#play{display:flex;align-items:center;gap:.7rem;font:600 1rem/1.2 'Golos Text',system-ui,sans-serif;color:var(--rose);background:#fffdfb;border:0;border-radius:99px;padding:6px 1.3rem 6px 6px;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(157,87,99,.35),0 6px 20px rgba(157,87,99,.14)}
+#play svg{width:40px;height:40px}#play circle{fill:var(--rose)}#play path{fill:#fff}#play .b,#play.on .a{display:none}#play.on .b{display:inline}#play:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
 #gate .lang{margin:-.4rem 0 -.8rem}
 #thanks{align-self:center!important;display:grid;gap:1.2rem;justify-items:start}
 .side{display:grid;gap:2rem}.swap{display:grid}.swap>*{grid-area:1/1;align-self:start}.off,.off *{visibility:hidden!important}
@@ -124,7 +126,8 @@ html.locked{overflow:hidden}
   <div class="air" aria-hidden="true"><i style="left:12%;animation-delay:4s"></i><i style="left:46%;animation-delay:9.5s;animation-duration:18s"></i><i style="left:78%;animation-delay:6.5s"></i><i style="left:62%;animation-delay:14s;animation-duration:20s"></i></div>
   <div id="medal"></div>
   <div id="foot"><p id="hello" data-keep></p>
-  <div class="lang"><button type="button" data-l="ru">Рус</button><button type="button" data-l="uz">O‘zb</button><button type="button" id="play" aria-pressed="false"></button></div></div>
+  <div class="lang"><button type="button" data-l="ru">Рус</button><button type="button" data-l="uz">O‘zb</button></div>
+  <button type="button" id="play"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20"/><path class="a" d="M16 12.5 28 20 16 27.5Z"/><path class="b" d="M14 13h4v14h-4zM22 13h4v14h-4z"/></svg><span></span></button></div>
 </section>
 <section id="word" class="cotton">
   <div data-keep>
@@ -178,14 +181,14 @@ ru:{...Object.fromEntries([...document.querySelectorAll('[data-t]')].map(e=>[e.d
  how:mouse?'Нажмите на ткань или ведите по ней мышкой с зажатой кнопкой':'Коснитесь ткани или ведите по ней пальцем',
  title:'27 января 2027',and:' и ',hello:n=>(n?n+', приглашаем':'Приглашаем')+' вас на нашу свадьбу 27 января 2027 года',ask:n=>(n?n+', вы':'Вы')+' будете с нами?',
  left:d=>`Это среда. До встречи ${d} ${['день','дня','дней'][d%10==1&&d%100!=11?0:d%10>1&&d%10<5&&(d%100<10||d%100>20)?1:2]}.`,today:'Это сегодня! Ждём вас.',past:'Спасибо, что были с нами.',
- play:'♪ Музыка',stop:'♪ Выключить',pic:'Вышитый портрет жениха и невесты',event:'Свадьба',bare:'Сохраните этот день',
+ play:'Включить музыку',stop:'Выключить музыку',pic:'Вышитый портрет жениха и невесты',event:'Свадьба',bare:'Сохраните этот день',
  err:'Напишите, пожалуйста, своё имя',wait:'Вышиваем ваш ответ…',fail:'Ответ не отправился. Проверьте интернет, нажмите «Изменить ответ» и попробуйте ещё раз.',
  trial:'Это проба: таблица ещё не подключена, ответ сохранён только на этом устройстве.',ok:n=>n+', ждём вас! Этот цветок ваш.',sad:n=>n+', спасибо, что ответили. Будем скучать.'},
 uz:{who:'Ismingiz nima?',open:'Taklifnomani ochish',wed:'Biz turmush quryapmiz',word:'Ikki ip bitta naqshga aylandi. Shu kuni yonimizda bo‘lishingizni juda istaymiz.',date:'2027-yil 27-yanvar',prog:'Oqshom dasturi',map:'Xaritani ochish',cal:'Taqvimga qo‘shish',
  cnt:'Necha kishi bo‘lasiz?',wish:'Tilagingiz, agar istasangiz',yes:'Ha, kelaman',no:'Kela olmayman',rename:'Ismni tuzatish',send:'Gul tikish',redo:'Javobni o‘zgartirish',you:'Endi navbat sizga',how:mouse?'Matoni bosing yoki sichqoncha tugmasini bosib turib suring':'Matoga teging yoki barmog‘ingizni yurgizing',undo:'Qaytadan',back:'Taklifnomaga',
  title:'2027-yil 27-yanvar',and:' va ',hello:n=>(n?n+', sizni':'Sizni')+' 2027-yil 27\u2060-\u2060yanvar kuni nikoh to‘yimizga taklif qilamiz',ask:n=>(n?n+', biz':'Biz')+' bilan bo‘lasizmi?',
  left:d=>`Chorshanba kuni. To‘ygacha ${d} kun qoldi.`,today:'Bugun! Sizni kutamiz.',past:'Biz bilan bo‘lganingiz uchun rahmat.',
- play:'♪ Musiqa',stop:'♪ O‘chirish',pic:'Kelin va kuyovning tikilgan portreti',event:'To‘y',bare:'Shu kunni eslab qoling',
+ play:'Musiqani yoqish',stop:'Musiqani o‘chirish',pic:'Kelin va kuyovning tikilgan portreti',event:'To‘y',bare:'Shu kunni eslab qoling',
  err:'Iltimos, ismingizni yozing',wait:'Javobingizni tikyapmiz…',fail:'Javob yuborilmadi. Internetni tekshiring, «Javobni o‘zgartirish» tugmasini bosing va qayta urinib ko‘ring.',
  trial:'Bu sinov: jadval hali ulanmagan, javob faqat shu qurilmada saqlandi.',ok:n=>n+', sizni kutamiz! Bu gul sizniki.',sad:n=>n+', javobingiz uchun rahmat. Sizni sog‘inamiz.'}};
 let lang=store('lang')||(/^uz/i.test(navigator.language)?'uz':'ru'),t=TX[lang],N=W,count=1;
@@ -202,7 +205,7 @@ function speak(){t=TX[lang];N=lang=='uz'?{...W,...W.uz}:W;root.lang=lang;
  document.querySelectorAll('#prog li').forEach((l,i)=>{l.children[1].textContent=W.program[i][0];l.children[2].textContent=lang=='uz'&&W.uz?.program[i]||W.program[i][1]});
  $('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t.event+': '+pair)+'&dates='+(W.start?utc(W.start)+'/'+utc(W.end||W.start):W.date.replace(/-/g,'')+'/'+new Date(Date.parse(W.date)+864e5).toISOString().slice(0,10).replace(/-/g,''))+(W.place?'&location='+encodeURIComponent(W.place+', '+W.address):'');
  const d=Date.parse(W.date)/864e5-Math.floor((Date.now()+5*36e5)/864e5);$('#count').textContent=d>0?t.left(d):d==0?t.today:t.past;
- $('#play').textContent=box1?t.stop:t.play;$('#err').textContent='';greet()}
+ $('#play span').textContent=box1?t.stop:t.play;$('#err').textContent='';greet()}
 /* музыкальная шкатулка: канон Пахельбеля, ноты играет сам браузер, файла нет */
 let box1=null,tune=null,noSong=false;const B=2.6,BASS=[146.83,110,123.47,92.5,98,73.42,98,110],hz=n=>440*2**((n-69)/12),
  UP=[[78,81,86],[76,81,85],[74,78,83],[73,78,81],[71,74,79],[69,74,78],[71,74,79],[73,76,81]],TOP=[90,88,86,85,83,81,83,85];
@@ -213,7 +216,7 @@ function music(on){if(!on){const b=box1;box1=null;if(b?.song)b.song.pause();else
   const note=(f,at,v,len)=>{for(const[m,g]of[[1,1],[3,.12]]){const o=a.createOscillator(),e=a.createGain();o.frequency.value=f*m;e.gain.setValueAtTime(0,at);e.gain.linearRampToValueAtTime(v*g,at+.012);e.gain.exponentialRampToValueAtTime(.0001,at+len/m**.5);o.connect(e).connect(out);o.start(at);o.stop(at+len)}};
   let i=0,next=a.currentTime+.15;const go=()=>{while(next<a.currentTime+3){const k=i%8,r=i/8|0,u=UP[k];note(BASS[k],next,.2,2.8);(r%2?[0,1,2,1]:[0,2,1,2]).forEach((j,q)=>note(hz(u[j]),next+q*B/4,.1,1.8));if(r%4)note(hz(TOP[k]),next,.12,2.6);if(r%4>1)note(hz(TOP[(k+7)%8]-(k%2?0:12)),next+B*.625,.05,1.8);next+=B;i++}};
   go();box1={a,out,id:setInterval(go,900)};a.resume()}
- $('#play').setAttribute('aria-pressed',!!box1);$('#play').textContent=box1?t.stop:t.play}
+ $('#play').classList.toggle('on',!!box1);$('#play span').textContent=box1?t.stop:t.play}
 $('#play').onclick=()=>music(!box1);
 document.addEventListener('visibilitychange',()=>{if(box1)document.hidden?box1.a.suspend():box1.a.resume()});
 speak();
