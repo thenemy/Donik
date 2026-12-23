@@ -14,7 +14,7 @@ function doPost(e) {
     var lock = LockService.getScriptLock(); lock.waitLock(15000);
     try {
       var sh = sheet_(), row = find_(sh, id), data = [new Date(), safe_(name), d.yes === true ? YES : NO, safe_(id),
-        d.yes === true ? Math.min(10, Math.max(1, Math.floor(Number(d.count)) || 1)) : 0, safe_(clean_(d.wish, 300))];
+        d.yes === true ? Math.min(10, Math.max(1, Math.floor(Number(d.count)) || 1)) : 0, safe_(clean_(d.wish, 400))];
       if (row) sh.getRange(row, 1, 1, HEAD.length).setValues([data]);      // гость изменил ответ
       else if (sh.getLastRow() > LIMIT) return json_({ ok: false });
       else sh.appendRow(data);
