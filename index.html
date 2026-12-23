@@ -60,6 +60,17 @@ input{width:100%;font:400 1.2rem/1.2 'Golos Text',system-ui,sans-serif;color:var
 #thanks{display:grid;gap:1.2rem;justify-items:start}
 .side{display:grid;gap:2rem}.swap{display:grid}.swap>*{grid-area:1/1;align-self:start}.off,.off *{visibility:hidden!important}
 #needle{position:absolute;left:0;top:0;width:14px;height:64px;margin:-9px 0 0 -7px;transform-origin:50% 9px;pointer-events:none;z-index:3;will-change:transform;opacity:0;transition:opacity .4s}
+/* ткань, на которой вышивает гость */
+#field{position:fixed;inset:0;z-index:8;overflow:hidden;background:var(--night);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px);clip-path:circle(0 at 50% 60%);visibility:hidden;transition:clip-path .8s cubic-bezier(.6,0,.2,1),visibility 0s .8s}
+#field.on{clip-path:circle(150% at 50% 60%);visibility:visible;transition:clip-path .8s cubic-bezier(.6,0,.2,1)}
+#field canvas{position:absolute;left:0;top:0;touch-action:none;cursor:crosshair}
+#field h2,#field p{position:absolute;left:0;right:0;margin:auto;padding:0 1.25rem;text-align:center;pointer-events:none;transition:opacity .5s}
+#field h2{top:max(2.2rem,env(safe-area-inset-top))}
+#field p{top:calc(max(2.2rem,env(safe-area-inset-top)) + clamp(3rem,10.5vw,6rem));font-size:1.12rem;max-width:30ch}
+#field.busy h2,#field.busy p{opacity:0}
+#field .bar{position:absolute;left:0;right:0;bottom:max(1.3rem,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:.8rem;pointer-events:none}
+#field .btn{pointer-events:auto;background:var(--cotton);color:var(--ink);outline-color:rgba(43,23,18,.45)}
+#field .btn.quiet{background:var(--madder);color:var(--cotton);outline-color:rgba(255,255,255,.55)}
 /* окно с именем: два полотна, сшитые посередине */
 html.locked{overflow:hidden}
 #gate{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:1.25rem;overflow:hidden}
@@ -84,7 +95,7 @@ html.locked{overflow:hidden}
  #rsvp{grid-template-columns:1fr minmax(0,460px);column-gap:4rem;align-items:center}
  #hoop{width:100%}
 }
-@media(prefers-reduced-motion:reduce){#needle{display:none}.btn,#gate *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#needle{display:none}.btn,#gate *,#field,#field *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -127,15 +138,21 @@ html.locked{overflow:hidden}
   <div class="side">
     <h2 id="ask" data-keep></h2>
     <div class="swap"><form id="form">
-      <p class="lead" style="margin:0">Если да, мы вышьем для вас цветок и добавим его на полотно гостей.</p>
+      <p class="lead" style="margin:0">Если да, мы вышьем для вас цветок, а потом вы сможете вышивать сами.</p>
       <div class="acts"><button class="btn" value="yes">Я приду</button><button class="btn quiet" value="no">Не смогу прийти</button></div>
       <button class="link" id="rename" type="button">Исправить имя</button>
     </form>
-    <div id="thanks" class="off" aria-live="polite"><p class="lead" id="msg" style="margin:0"></p><a class="btn" id="send" href="guests.html">Кто придёт</a><button class="btn quiet" id="redo" type="button">Изменить ответ</button></div></div>
+    <div id="thanks" class="off" aria-live="polite"><p class="lead" id="msg" style="margin:0"></p><button class="btn" id="send" type="button">Вышивать цветы</button><button class="btn quiet" id="redo" type="button">Изменить ответ</button></div></div>
   </div>
   <div id="hoop"></div>
 </section>
 </main>
+<div id="field" role="dialog" aria-modal="true" aria-labelledby="fieldT">
+  <canvas aria-hidden="true"></canvas>
+  <h2 id="fieldT">Теперь вы</h2>
+  <p id="fieldP">Коснитесь ткани или ведите по ней пальцем</p>
+  <div class="bar"><button class="btn quiet" id="undo" type="button">Начать заново</button><button class="btn" id="back" type="button">К приглашению</button></div>
+</div>
 <svg id="needle" viewBox="0 0 14 64" aria-hidden="true"><path d="M7 64 4.6 14Q4 2 7 1q3 1 2.4 13Z" fill="#e9edf2" stroke="#5d6672" stroke-width=".7"/><path d="M7 5v9" stroke="#39414d" stroke-width="1.5" stroke-linecap="round"/></svg>
 <script>
 (()=>{
@@ -265,7 +282,7 @@ function bloom(v,now){
  if(now||still)o.forEach(s=>put(R,s));else{groups.push({y:0,dur:2600,delay:0,st:o,i:0,t:0,sec:R,guest:1});wake()}
  if(now)done(v)}
 function show(t,ok){$('#form').classList.add('off');$('#thanks').classList.remove('off');$('#msg').textContent=t;$('#send').classList.toggle('off',!ok);$('#redo').classList.toggle('off',ok===null)}
-const done=v=>show(!W.endpoint?'Это проба: общий список ещё не подключён, ответ виден только на этом устройстве.':v.yes?v.name+', ждём вас! Ваш цветок уже на полотне гостей.':v.name+', спасибо, что ответили. Будем скучать.',true);
+const done=v=>show(!W.endpoint?'Это проба: таблица ещё не подключена, ответ сохранён только на этом устройстве.':v.yes?v.name+', ждём вас! Этот цветок ваш.':v.name+', спасибо, что ответили. Будем скучать.',true);
 const saved=()=>store('answer');
 async function post(v){
  if(!W.endpoint)return;                                                  // таблица ещё не подключена
@@ -277,7 +294,7 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();
  bloom(v);show('Вышиваем ваш ответ…',null);$('#hoop').scrollIntoView({behavior:still?'auto':'smooth',block:'center'});
  try{await post(v)}catch{return show('Ответ не отправился. Проверьте интернет, нажмите «Изменить ответ» и попробуйте ещё раз.',false)}
  store('answer',v);done(v);
- if(v.yes)setTimeout(()=>{if(saved()?.yes)location.href='guests.html'},max(0,3600-(Date.now()-t)))});
+ if(v.yes)setTimeout(()=>{if(saved()?.yes)openField()},max(0,3600-(Date.now()-t)))});
 $('#redo').onclick=()=>{store('answer',null);wipe();groups=groups.filter(G=>!G.guest);$('#thanks').classList.add('off');$('#send').classList.remove('off');$('#redo').classList.remove('off');$('#send').classList.add('off');$('#redo').classList.add('off');$('#form').classList.remove('off')};
 
 /* ---------- окно с именем ---------- */
@@ -291,8 +308,40 @@ gate.querySelector('form').addEventListener('submit',e=>{e.preventDefault();cons
 $('#rename').onclick=()=>{lock();who.focus()};
 if(guest){gate.hidden=true;gate.classList.add('open');opened=true}else{history.scrollRestoration='manual';scrollTo(0,0);lock()}
 
+/* ---------- гость вышивает сам: касание = цветок, движение = ветка с цветами ---------- */
+const field=$('#field'),fc=field.querySelector('canvas'),fk=fc.getContext('2d');let fq=[],fr=0,fw=0,fh=0,pen=null,demo=0,turn=0;
+const FP=[['red','saf','iv','ind'],['saf','red','iv','wine'],['iv','pink','saf','red'],['sky','iv','saf','red'],['pink','iv','red','saf']];
+function fit(){const old=fc.width?Object.assign(document.createElement('canvas'),{width:fc.width,height:fc.height}):null,d=min(devicePixelRatio||1,innerWidth<860?2:1.5);
+ if(old)old.getContext('2d').drawImage(fc,0,0);fw=innerWidth;fh=innerHeight;fc.width=round(fw*d);fc.height=round(fh*d);fc.style.width=fw+'px';fc.style.height=fh+'px';if(old)fk.drawImage(old,0,0);fk.setTransform(d,0,0,d,0,0)}
+function fsew(o,dur){if(still)return o.forEach(s=>sew(fk,s));fq.push({o,dur,i:0,t:0});fgo()}
+function fgo(){if(!fr)fr=requestAnimationFrame(t0=>{let p=t0;const step=t=>{const dt=min(120,max(1,t-p)||16);p=t;for(const q of fq){q.t+=dt;const to=min(q.o.length,q.o.length*q.t/q.dur);while(q.i<to)sew(fk,q.o[q.i++])}
+  fq=fq.filter(q=>q.i<q.o.length);fr=fq.length?requestAnimationFrame(step):0};step(t0)})}
+function plant(x,y,big){const o=[],R=big?30+random()*22:18+random()*12,p=FP[turn%FP.length];
+ if(turn++%6==5)pome(o,x,y,R*.72,random()*TAU);
+ else{const n=6+(random()*5|0),a=random()*TAU;if(big)for(let i=0;i<n;i++)petal(o,x+cos(a+(i+.5)*TAU/n)*R*.4,y+sin(a+(i+.5)*TAU/n)*R*.4,a+(i+.5)*TAU/n,R*.75,R*1.5/n,'gr');flower(o,x,y,R,n,p,a)}
+ fsew(o,big?600:420)}
+function draw(x,y){const dx=x-pen.x,dy=y-pen.y,L=hypot(dx,dy);if(L<6)return;const a=atan2(dy,dx),o=[],n=max(1,round(L/6));
+ for(let i=0;i<n;i++)o.push(S(pen.x+dx*i/n,pen.y+dy*i/n,pen.x+dx*(i+1)/n,pen.y+dy*(i+1)/n,'gr',3));
+ pen.leaf+=L;pen.bud+=L;pen.x=x;pen.y=y;fsew(o,60);
+ if(pen.leaf>34){pen.leaf=0;pen.side*=-1;fsew(petal([],x,y,a+pen.side*.95,24+random()*10,13,'gr',random()<.4?'sky':0),260)}
+ if(pen.bud>96){pen.bud=0;const b=a-pen.side*1.35;fsew(strand([],smooth([[x,y],[x+cos(b)*14,y+sin(b)*14],[x+cos(b)*28,y+sin(b)*28]],5),'gr',2.6),90);plant(x+cos(b)*36,y+sin(b)*36)}}
+const down=(x,y)=>{pen={x,y,leaf:0,bud:40,side:1};plant(x,y,true)};
+fc.addEventListener('pointerdown',e=>{if(pen?.id!=null||e.button)return;demo++;field.classList.add('busy');try{fc.setPointerCapture(e.pointerId)}catch{}down(e.clientX,e.clientY);pen.id=e.pointerId});
+fc.addEventListener('pointermove',e=>{if(pen&&pen.id===e.pointerId)for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])draw(q.clientX,q.clientY)});
+for(const t of['pointerup','pointercancel'])fc.addEventListener(t,e=>{if(pen&&pen.id===e.pointerId)pen=null});
+/* сначала ткань показывает сама, как это работает */
+function show1(){const me=++demo;let i=0;const N=26,at=t=>[fw*(.14+.72*t),fh*.62-sin(t*PI*2)*fh*.09];pen=null;
+ setTimeout(function go(){if(me!==demo)return;const[x,y]=at(i/N);if(!i)down(x,y);else draw(x,y);if(++i<=N)setTimeout(go,still?0:55);else pen=null},still?0:900)}
+function clear1(){demo++;pen=null;fq=[];fk.clearRect(0,0,fw,fh)}
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)$('#fieldP').textContent='Нажмите на ткань или ведите по ней мышкой с зажатой кнопкой';
+function openField(){if(field.classList.contains('on'))return;fit();clear1();field.classList.remove('busy');field.classList.add('on');mainEl.inert=true;root.classList.add('locked');$('#back').focus({preventScroll:true});show1()}
+function closeField(){demo++;pen=null;field.classList.remove('on');mainEl.inert=false;root.classList.remove('locked');$('#send').focus({preventScroll:true})}
+$('#send').onclick=openField;$('#back').onclick=closeField;$('#undo').onclick=()=>{clear1();field.classList.remove('busy')};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&field.classList.contains('on'))closeField()});
+addEventListener('resize',()=>{if(field.classList.contains('on'))fit()});
+
 /* касание ткани вышивает маленький цветок */
-let taps=0;$('main').addEventListener('click',e=>{if(e.target.closest('a,button,input,label,form')||taps>80||!secs)return;taps++;
+let taps=0;$('main').addEventListener('click',e=>{if(e.target.closest('a,button,input,label,form')||taps>300||!secs)return;taps++;
  const o=[],p=[['saf','iv','ind'],['sky','ind','iv'],['pink','iv','saf'],['red','saf','ind']][taps%4];flower(o,e.pageX,e.pageY,13+random()*12,5+random()*4|0,p,random()*3);
  if(still)o.forEach(s=>put(secAt(e.pageY),s));else{groups.push({y:0,dur:450,delay:0,st:o,i:0,t:0,sec:secAt(e.pageY)});wake()}});
 

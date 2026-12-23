@@ -1,15 +1,11 @@
-/** Ответы гостей: сайт → Google Таблица → страница «С нами будут». */
+/** Ответы гостей: сайт → Google Таблица. */
 var SHEET = 'Гости', HEAD = ['Дата', 'Имя', 'Ответ', 'ID'], YES = 'Придёт', NO = 'Не придёт', LIMIT = 1000;
 
 /** Запусти один раз: создаст лист и попросит доступ. */
 function setup() { sheet_(); }
 
-/** Странице гостей отдаём только имена тех, кто придёт. */
-function doGet() {
-  var sh = sheet_(), n = sh.getLastRow() - 1;
-  var rows = n > 0 ? sh.getRange(2, 1, n, HEAD.length).getValues() : [];
-  return json_({ guests: rows.filter(function (r) { return r[1] && r[2] === YES; }).map(function (r) { return String(r[1]); }) });
-}
+/** Имена наружу не отдаём: ответы видны только в таблице. */
+function doGet() { return json_({ ok: true }); }
 
 function doPost(e) {
   try {
