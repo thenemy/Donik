@@ -36,7 +36,7 @@ p{max-width:34ch;text-wrap:pretty}
 #hello{text-align:center;font-size:clamp(1.12rem,2.2vw,1.4rem);max-width:26ch;padding-right:0;min-height:3.1em}
 
 #word{display:grid;gap:2.5rem}
-#branch{height:clamp(420px,70vh,620px)}
+#branch{aspect-ratio:81/85;margin-inline:calc(var(--gut)*-.5)}
 #date{min-height:92svh;display:grid;align-content:center;gap:2rem}
 #digits{height:clamp(230px,62vw,300px)}
 #date p{font-size:clamp(1.12rem,2.2vw,1.4rem)}
@@ -56,7 +56,14 @@ li span{display:block;margin-top:.45rem;font-size:1.15rem}
 #form{display:grid;gap:1rem;justify-items:start}.link{font:inherit;color:inherit;background:none;border:0;padding:.7rem 0;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
 input{width:100%;font:400 1.2rem/1.2 'Golos Text',system-ui,sans-serif;color:var(--ink);background:var(--cotton);border:0;border-radius:4px;padding:1rem 1.1rem;}
 #rsvp .acts{margin-top:.5rem}
-#thanks{display:grid;gap:1.2rem;justify-items:start}
+textarea{width:100%;font:400 1.1rem/1.45 'Golos Text',system-ui,sans-serif;color:var(--ink);background:#fffdfb;border:0;border-radius:18px;padding:.9rem 1.1rem;resize:vertical;box-shadow:inset 0 0 0 1.5px rgba(157,87,99,.25)}
+textarea:focus-visible,.lang button:focus-visible,.step button:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.row{display:grid;gap:.6rem}.step{display:flex;align-items:center}.step button{width:48px;height:48px;border:0;border-radius:50%;background:#fffdfb;color:var(--rose);font:400 1.5rem/1 'Golos Text',system-ui,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(157,87,99,.4)}
+.step output{min-width:3.6rem;text-align:center;font:400 2rem/1 'Forum',Georgia,serif;font-variant-numeric:lining-nums;color:var(--rose)}
+#foot{display:grid;justify-items:center;gap:.4rem}
+.lang{display:flex;justify-content:center;align-items:center;gap:.2rem}.lang button{font:inherit;font-size:1rem;color:inherit;background:none;border:0;min-height:44px;min-width:44px;padding:0 .7rem;cursor:pointer;text-underline-offset:.35em}.lang [data-l][aria-pressed=true]{color:var(--rose);text-decoration:underline}
+#gate .lang{margin:-.4rem 0 -.8rem}
+#thanks{align-self:center!important;display:grid;gap:1.2rem;justify-items:start}
 .side{display:grid;gap:2rem}.swap{display:grid}.swap>*{grid-area:1/1;align-self:start}.off,.off *{visibility:hidden!important}
 #needle{position:absolute;left:0;top:0;width:14px;height:64px;margin:-9px 0 0 -7px;transform-origin:50% 9px;pointer-events:none;z-index:3;will-change:transform;opacity:0;transition:opacity .4s}
 /* ткань, на которой вышивает гость */
@@ -91,7 +98,7 @@ html.locked{overflow:hidden}
 @keyframes fall{0%{opacity:0;transform:translate3d(0,0,0)}8%{opacity:.85}50%{transform:translate3d(46px,52vh,0) rotate(190deg)}90%{opacity:.7}100%{opacity:0;transform:translate3d(-14px,104vh,0) rotate(400deg)}}
 @media(min-width:860px){
  #word{grid-template-columns:1fr 1fr;align-items:center}
- #branch{height:78vh}
+ #branch{margin:0;width:min(100%,82vh);justify-self:center}
  #digits{height:clamp(170px,19vw,300px)}
  #plan{grid-template-columns:1.1fr .9fr;align-items:end}
  #rsvp{grid-template-columns:1fr minmax(0,460px);column-gap:4rem;align-items:center}
@@ -104,10 +111,11 @@ html.locked{overflow:hidden}
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateL">
   <b></b><b></b>
   <form novalidate>
-    <label for="who" id="gateL">Как вас зовут?</label>
+    <label for="who" id="gateL" data-t="who">Как вас зовут?</label>
     <input id="who" name="name" maxlength="22" autocomplete="name" enterkeyhint="go" required aria-describedby="err">
     <p class="err" id="err" role="alert"></p>
-    <button class="btn">Открыть приглашение</button>
+    <button class="btn" data-t="open">Открыть приглашение</button>
+    <div class="lang"><button type="button" data-l="ru">Русский</button><button type="button" data-l="uz">O‘zbekcha</button></div>
   </form>
 </div>
 <main>
@@ -115,46 +123,48 @@ html.locked{overflow:hidden}
   <h1 class="vh" id="names"></h1>
   <div class="air" aria-hidden="true"><i style="left:12%;animation-delay:4s"></i><i style="left:46%;animation-delay:9.5s;animation-duration:18s"></i><i style="left:78%;animation-delay:6.5s"></i><i style="left:62%;animation-delay:14s;animation-duration:20s"></i></div>
   <div id="medal"></div>
-  <p id="hello" data-keep></p>
+  <div id="foot"><p id="hello" data-keep></p>
+  <div class="lang"><button type="button" data-l="ru">Рус</button><button type="button" data-l="uz">O‘zb</button><button type="button" id="play" aria-pressed="false"></button></div></div>
 </section>
 <section id="word" class="cotton">
   <div data-keep>
-    <h2>Мы женимся</h2>
-    <p class="lead">Две нити сплелись в одну. Мы очень хотим, чтобы в этот день вы были рядом.</p>
+    <h2 data-t="wed">Мы женимся</h2>
+    <p class="lead" data-t="word">Две нити сплелись в одну. Мы очень хотим, чтобы в этот день вы были рядом.</p>
   </div>
-  <div id="branch"></div>
+  <div id="branch" role="img"></div>
 </section>
 <section id="date" class="night">
   <div class="air snow" aria-hidden="true"><i style="left:6%;animation-delay:-0.0s;animation-duration:16s"></i><i style="left:43%;animation-delay:-2.3s;animation-duration:19s"></i><i style="left:80%;animation-delay:-4.6s;animation-duration:22s"></i><i style="left:20%;animation-delay:-6.9s;animation-duration:25s"></i><i style="left:57%;animation-delay:-9.2s;animation-duration:28s"></i><i style="left:94%;animation-delay:-11.5s;animation-duration:16s"></i><i style="left:34%;animation-delay:-13.8s;animation-duration:19s"></i><i style="left:71%;animation-delay:-16.1s;animation-duration:22s"></i><i style="left:11%;animation-delay:-18.4s;animation-duration:25s"></i><i style="left:48%;animation-delay:-20.7s;animation-duration:28s"></i><i style="left:85%;animation-delay:-23.0s;animation-duration:16s"></i><i style="left:25%;animation-delay:-25.3s;animation-duration:19s"></i></div>
-  <h2 class="vh">27 января 2027</h2>
+  <h2 class="vh" data-t="date">27 января 2027</h2>
   <div id="digits" data-keep></div>
   <p id="count" data-keep></p>
 </section>
 <section id="plan" class="cotton">
-  <div data-keep><h2 id="progT">Как пройдёт вечер</h2><ol id="prog"></ol></div>
+  <div data-keep><h2 id="progT" data-t="prog">Как пройдёт вечер</h2><ol id="prog"></ol></div>
   <div data-keep>
     <h2 id="place"></h2><p class="lead" id="addr"></p>
-    <div class="acts"><a class="btn" id="map" target="_blank" rel="noopener">Открыть карту</a><a class="btn alt" id="cal" target="_blank" rel="noopener">Добавить в календарь</a></div>
+    <div class="acts"><a class="btn" id="map" target="_blank" rel="noopener" data-t="map">Открыть карту</a><a class="btn alt" id="cal" target="_blank" rel="noopener" data-t="cal">Добавить в календарь</a></div>
   </div>
 </section>
 <section id="rsvp" class="madder">
   <div class="side">
     <h2 id="ask" data-keep></h2>
     <div class="swap"><form id="form">
-      <p class="lead" style="margin:0">Если да, мы вышьем для вас цветок, а потом вы сможете вышивать сами.</p>
-      <div class="acts"><button class="btn" value="yes">Да, я приду</button><button class="btn quiet" value="no">Не смогу прийти</button></div>
-      <button class="link" id="rename" type="button">Исправить имя</button>
+      <div class="row"><span id="cntL" data-t="cnt">Сколько вас будет?</span><div class="step" role="group" aria-labelledby="cntL"><button type="button" id="minus" aria-label="−1">−</button><output id="num">1</output><button type="button" id="plus" aria-label="+1">+</button></div></div>
+      <label for="wish" data-t="wish">Пожелание, если хочется</label><textarea id="wish" maxlength="300" rows="3"></textarea>
+      <div class="acts"><button class="btn" value="yes" data-t="yes">Да, я приду</button><button class="btn quiet" value="no" data-t="no">Не смогу прийти</button></div>
+      <button class="link" id="rename" type="button" data-t="rename">Исправить имя</button>
     </form>
-    <div id="thanks" class="off" aria-live="polite"><p class="lead" id="msg" style="margin:0"></p><button class="btn" id="send" type="button">Вышивать цветы</button><button class="btn quiet" id="redo" type="button">Изменить ответ</button></div></div>
+    <div id="thanks" class="off" aria-live="polite"><p class="lead" id="msg" style="margin:0"></p><button class="btn" id="send" type="button" data-t="send">Вышивать цветы</button><button class="btn quiet" id="redo" type="button" data-t="redo">Изменить ответ</button></div></div>
   </div>
   <div id="hoop"></div>
 </section>
 </main>
 <div id="field" role="dialog" aria-modal="true" aria-labelledby="fieldT">
   <canvas aria-hidden="true"></canvas>
-  <h2 id="fieldT">Теперь вы</h2>
-  <p id="fieldP">Коснитесь ткани или ведите по ней пальцем</p>
-  <div class="bar"><button class="btn quiet" id="undo" type="button">Начать заново</button><button class="btn" id="back" type="button">К приглашению</button></div>
+  <h2 id="fieldT" data-t="you">Теперь вы</h2>
+  <p id="fieldP" data-t="how">Коснитесь ткани или ведите по ней пальцем</p>
+  <div class="bar"><button class="btn quiet" id="undo" type="button" data-t="undo">Начать заново</button><button class="btn" id="back" type="button" data-t="back">К приглашению</button></div>
 </div>
 <svg id="needle" viewBox="0 0 14 64" aria-hidden="true"><path d="M7 64 4.6 14Q4 2 7 1q3 1 2.4 13Z" fill="#ead3a4" stroke="#b08d50" stroke-width=".7"/><path d="M7 5v9" stroke="#8c6d3a" stroke-width="1.5" stroke-linecap="round"/></svg>
 <script>
@@ -162,21 +172,53 @@ html.locked{overflow:hidden}
 const W=WEDDING,root=document.documentElement;
 let guest=store('name')||'';
 
-/* ---------- тексты ---------- */
-$('#names').textContent=`${W.one} и ${W.two}`;
-const greet=()=>{$('#hello').textContent=(guest?guest+', приглашаем':'Приглашаем')+' вас на нашу свадьбу 27 января 2027 года';$('#ask').textContent=(guest?guest+', вы':'Вы')+' будете с нами?'};greet();
-if(!W.program.length){$('#progT').textContent='Сохраните этот день';$('#prog').remove()}
+/* ---------- тексты на двух языках ---------- */
+const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches,TX={
+ru:{...Object.fromEntries([...document.querySelectorAll('[data-t]')].map(e=>[e.dataset.t,e.textContent])),
+ how:mouse?'Нажмите на ткань или ведите по ней мышкой с зажатой кнопкой':'Коснитесь ткани или ведите по ней пальцем',
+ title:'27 января 2027',and:' и ',hello:n=>(n?n+', приглашаем':'Приглашаем')+' вас на нашу свадьбу 27 января 2027 года',ask:n=>(n?n+', вы':'Вы')+' будете с нами?',
+ left:d=>`Это среда. До встречи ${d} ${['день','дня','дней'][d%10==1&&d%100!=11?0:d%10>1&&d%10<5&&(d%100<10||d%100>20)?1:2]}.`,today:'Это сегодня! Ждём вас.',past:'Спасибо, что были с нами.',
+ play:'♪ Музыка',stop:'♪ Выключить',pic:'Вышитый портрет жениха и невесты',event:'Свадьба',bare:'Сохраните этот день',
+ err:'Напишите, пожалуйста, своё имя',wait:'Вышиваем ваш ответ…',fail:'Ответ не отправился. Проверьте интернет, нажмите «Изменить ответ» и попробуйте ещё раз.',
+ trial:'Это проба: таблица ещё не подключена, ответ сохранён только на этом устройстве.',ok:n=>n+', ждём вас! Этот цветок ваш.',sad:n=>n+', спасибо, что ответили. Будем скучать.'},
+uz:{who:'Ismingiz nima?',open:'Taklifnomani ochish',wed:'Biz turmush quryapmiz',word:'Ikki ip bitta naqshga aylandi. Shu kuni yonimizda bo‘lishingizni juda istaymiz.',date:'2027-yil 27-yanvar',prog:'Oqshom dasturi',map:'Xaritani ochish',cal:'Taqvimga qo‘shish',
+ cnt:'Necha kishi bo‘lasiz?',wish:'Tilagingiz, agar istasangiz',yes:'Ha, kelaman',no:'Kela olmayman',rename:'Ismni tuzatish',send:'Gul tikish',redo:'Javobni o‘zgartirish',you:'Endi navbat sizga',how:mouse?'Matoni bosing yoki sichqoncha tugmasini bosib turib suring':'Matoga teging yoki barmog‘ingizni yurgizing',undo:'Qaytadan',back:'Taklifnomaga',
+ title:'2027-yil 27-yanvar',and:' va ',hello:n=>(n?n+', sizni':'Sizni')+' 2027-yil 27\u2060-\u2060yanvar kuni nikoh to‘yimizga taklif qilamiz',ask:n=>(n?n+', biz':'Biz')+' bilan bo‘lasizmi?',
+ left:d=>`Chorshanba kuni. To‘ygacha ${d} kun qoldi.`,today:'Bugun! Sizni kutamiz.',past:'Biz bilan bo‘lganingiz uchun rahmat.',
+ play:'♪ Musiqa',stop:'♪ O‘chirish',pic:'Kelin va kuyovning tikilgan portreti',event:'To‘y',bare:'Shu kunni eslab qoling',
+ err:'Iltimos, ismingizni yozing',wait:'Javobingizni tikyapmiz…',fail:'Javob yuborilmadi. Internetni tekshiring, «Javobni o‘zgartirish» tugmasini bosing va qayta urinib ko‘ring.',
+ trial:'Bu sinov: jadval hali ulanmagan, javob faqat shu qurilmada saqlandi.',ok:n=>n+', sizni kutamiz! Bu gul sizniki.',sad:n=>n+', javobingiz uchun rahmat. Sizni sog‘inamiz.'}};
+let lang=store('lang')||(/^uz/i.test(navigator.language)?'uz':'ru'),t=TX[lang],N=W,count=1;
+const greet=()=>{$('#hello').textContent=t.hello(guest);$('#ask').textContent=t.ask(guest)};
+if(!W.program.length)$('#prog').remove();
 if(!W.place){$('#place').remove();$('#addr').remove();$('#map').remove()}
-else{
-$('#place').textContent=W.place;$('#addr').textContent=W.address;
-$('#map').href=W.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(W.place+', '+W.address)}
+else $('#map').href=W.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(W.place+', '+W.address);
 if(W.program.length)$('#prog').innerHTML=W.program.map(()=>'<li><i></i><time></time><span></span></li>').join('');
-document.querySelectorAll('#prog li').forEach((l,i)=>{l.children[1].textContent=W.program[i][0];l.children[2].textContent=W.program[i][1]});
 const utc=s=>new Date(W.date+'T'+s+':00+05:00').toISOString().replace(/[-:]|\.\d+/g,'');
-$('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`Свадьба: ${W.one} и ${W.two}`)+'&dates='+(W.start?utc(W.start)+'/'+utc(W.end||W.start):W.date.replace(/-/g,'')+'/'+new Date(Date.parse(W.date)+864e5).toISOString().slice(0,10).replace(/-/g,''))+(W.place?'&location='+encodeURIComponent(W.place+', '+W.address):'');
-{const today=Math.floor((Date.now()+5*36e5)/864e5),d=Date.parse(W.date)/864e5-today,
- w=['день','дня','дней'][d%10==1&&d%100!=11?0:d%10>1&&d%10<5&&(d%100<10||d%100>20)?1:2];
- $('#count').textContent=d>0?`Это среда. До встречи ${d} ${w}.`:d==0?'Это сегодня! Ждём вас.':'Спасибо, что были с нами.'}
+function speak(){t=TX[lang];N=lang=='uz'?{...W,...W.uz}:W;root.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
+ const pair=N.one+t.and+N.two;$('#names').textContent=pair;document.title=pair+', '+t.title;$('#branch').setAttribute('aria-label',t.pic);if(!W.program.length)$('#progT').textContent=t.bare;
+ if(W.place){$('#place').textContent=N.place;$('#addr').textContent=N.address}
+ document.querySelectorAll('#prog li').forEach((l,i)=>{l.children[1].textContent=W.program[i][0];l.children[2].textContent=lang=='uz'&&W.uz?.program[i]||W.program[i][1]});
+ $('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t.event+': '+pair)+'&dates='+(W.start?utc(W.start)+'/'+utc(W.end||W.start):W.date.replace(/-/g,'')+'/'+new Date(Date.parse(W.date)+864e5).toISOString().slice(0,10).replace(/-/g,''))+(W.place?'&location='+encodeURIComponent(W.place+', '+W.address):'');
+ const d=Date.parse(W.date)/864e5-Math.floor((Date.now()+5*36e5)/864e5);$('#count').textContent=d>0?t.left(d):d==0?t.today:t.past;
+ $('#play').textContent=box1?t.stop:t.play;$('#err').textContent='';greet()}
+/* музыкальная шкатулка: канон Пахельбеля, ноты играет сам браузер, файла нет */
+let box1=null,tune=null,noSong=false;const B=2.6,BASS=[146.83,110,123.47,92.5,98,73.42,98,110],hz=n=>440*2**((n-69)/12),
+ UP=[[78,81,86],[76,81,85],[74,78,83],[73,78,81],[71,74,79],[69,74,78],[71,74,79],[73,76,81]],TOP=[90,88,86,85,83,81,83,85];
+function music(on){if(!on){const b=box1;box1=null;if(b?.song)b.song.pause();else if(b){clearInterval(b.id);b.out.gain.setTargetAtTime(0,b.a.currentTime,.25);setTimeout(()=>b.a.close(),1200)}}
+ else if(W.song&&!noSong){const m=tune||=new Audio(W.song);m.loop=true;m.volume=.7;const me=box1={song:m,a:{suspend:()=>m.pause(),resume:()=>m.play()}};
+  m.play().catch(()=>{if(box1!==me)return;box1=null;if(m.error)noSong=true;music(!!m.error)})}
+ else{const a=new(window.AudioContext||webkitAudioContext)(),out=a.createGain(),dl=a.createDelay(1),fb=a.createGain();out.gain.value=.5;dl.delayTime.value=.31;fb.gain.value=.28;out.connect(a.destination);out.connect(dl);dl.connect(fb);fb.connect(dl);fb.connect(a.destination);
+  const note=(f,at,v,len)=>{for(const[m,g]of[[1,1],[3,.12]]){const o=a.createOscillator(),e=a.createGain();o.frequency.value=f*m;e.gain.setValueAtTime(0,at);e.gain.linearRampToValueAtTime(v*g,at+.012);e.gain.exponentialRampToValueAtTime(.0001,at+len/m**.5);o.connect(e).connect(out);o.start(at);o.stop(at+len)}};
+  let i=0,next=a.currentTime+.15;const go=()=>{while(next<a.currentTime+3){const k=i%8,r=i/8|0,u=UP[k];note(BASS[k],next,.2,2.8);(r%2?[0,1,2,1]:[0,2,1,2]).forEach((j,q)=>note(hz(u[j]),next+q*B/4,.1,1.8));if(r%4)note(hz(TOP[k]),next,.12,2.6);if(r%4>1)note(hz(TOP[(k+7)%8]-(k%2?0:12)),next+B*.625,.05,1.8);next+=B;i++}};
+  go();box1={a,out,id:setInterval(go,900)};a.resume()}
+ $('#play').setAttribute('aria-pressed',!!box1);$('#play').textContent=box1?t.stop:t.play}
+$('#play').onclick=()=>music(!box1);
+document.addEventListener('visibilitychange',()=>{if(box1)document.hidden?box1.a.suspend():box1.a.resume()});
+speak();
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(lang==b.dataset.l)return;lang=b.dataset.l;store('lang',lang);speak();if(built)build()});
+const step=d=>{count=min(10,max(1,count+d));$('#num').textContent=count};$('#minus').onclick=()=>step(-1);$('#plus').onclick=()=>step(1);
 
 /* ---------- сцена ---------- */
 let opened=false,secs,groups,rope,ri,tip,intro,raf=0,last=0,width=0;
@@ -208,21 +250,17 @@ function build(){
  const fl=(a,d,z,p,n,delay)=>group(H.y,800,o=>{const q=on(a,d);n?blossom(o,q[0],q[1],r*z,n,p):peony(o,q[0],q[1],r*z,p)},delay);
  for(const[a,q,z]of[[L+.5,1,.1],[L-.52,-1,.1],[U+.36,1,.08]])group(H.y,500,o=>{const e=on(a,.03);bud(o,e[0],e[1],r*z,a+q*PI/2,ROSE)},2100);
  fl(L+.27,.03,.13,CREAM,5,2200);fl(L-.28,-.01,.125,BLUE,5,2350);fl(L,.02,.2,ROSE,0,2500);fl(U-.2,.02,.1,PEACH,5,2600);fl(U+.17,.01,.09,BLUE,5,2700);fl(U,.02,.14,CREAM,6,2800);
- const nw=rw*1.4,nh=rw*.6,tmp=[],fs=min(lettering(tmp,W.one,0,0,nw,nh,'wine'),lettering(tmp,W.two,0,0,nw,nh,'wine'));
- group(H.y,1400,o=>lettering(o,W.one,x-nw/2,y-nh*1.08,nw,nh,'wine',fs),800);
+ const nw=rw*1.4,nh=rw*.6,tmp=[],fs=min(lettering(tmp,N.one,0,0,nw,nh,'wine'),lettering(tmp,N.two,0,0,nw,nh,'wine'));
+ group(H.y,1400,o=>lettering(o,N.one,x-nw/2,y-nh*1.08,nw,nh,'wine',fs),800);
  group(H.y,700,o=>heart(o,x,y+r*.015,r*.05),1900);
- group(H.y,1400,o=>lettering(o,W.two,x-nw/2,y+nh*.12,nw,nh,'wine',fs),2100);
+ group(H.y,1400,o=>lettering(o,N.two,x-nw/2,y+nh*.12,nw,nh,'wine',fs),2100);
  const c1=small?vw*.36:min(vw*.2,H.h*.36);
  [[0,H.y,.72],[vw,H.y,PI-.72],...(small?[]:[[0,H.y+H.h,-.72],[vw,H.y+H.h,PI+.72]])].forEach(([X,Y,a],i)=>{const g=group(H.y,1500,o=>spray(o,X,Y,a,c1),2300+i*200);g.sec=H});
 
- /* 2. ветка граната: стебель вышивает сама нить */
+ /* 2. портрет: силуэт пары вышит нитью */
  const b=box($('#branch')),g=parseFloat(getComputedStyle(A.el).paddingLeft),edge=g*.44,xr=vw-edge,xl=edge;
- const N=6,amp=min(b.w*.17,90),stem=[];for(let i=0;i<=N;i++)stem.push([b.cx+(i%2?1:-1)*amp*(i==0||i==N?.3:1),b.y+b.h*(.04+.92*i/N)]);
- for(let i=0;i<N;i++){const p=stem[i],q=i%2?1:-1,sx=p[0],sy=p[1],a=q>0?-.3:PI+.3,l=min(b.w*.29,150);
-  group(sy+30,1100,o=>{sprig(o,sx,sy,a+q*.85,l*1.1,i%4<2?'gyp':'leaf',q);sprig(o,sx,sy,PI-a+q*.25,l*1.05,i%3?'leaf':'euc',-q);
-   const ex=sx+cos(a)*l,ey=sy+sin(a)*l;strand(o,smooth([[sx,sy],[sx+cos(a+q*.2)*l*.5,sy+sin(a-q*.25)*l*.62],[ex,ey]],5),'gr',1.4);
-   if(i==2)pome(o,ex,ey+l*.27,l*.27,PI/2);else if(i%2)peony(o,ex,ey,l*.42,i==3?PEACH:ROSE);else blossom(o,ex,ey,l*.42,5,i?BLUE:PEACH);
-   blossom(o,sx,sy,l*.19,5,i%2?BLUE:ROSE);bud(o,sx-q*l*.34,sy-l*.42,l*.17,-PI/2-q*.4,ROSE)},350)}
+ for(const[delay,dur,fn]of couple(b.x,b.y,b.w))group(b.y+b.h*.3,dur,fn,delay);
+ const stem=[[xr+(small?8:0),b.cy],[b.cx+b.w*.42,b.y+b.h*1.03],[b.cx,b.y+b.h*1.075],[b.cx-b.w*.3,b.y+b.h*1.06]];
 
  /* 3. дата и снег из стежков */
  const d=box($('#digits'));
@@ -245,8 +283,8 @@ function build(){
  secs.slice(0,-1).forEach((s,i)=>group(s.y+s.h-14,1100,o=>{const w=13,Y=s.y+s.h+1,bg=['#fdf8f3','#d5e0e9','#fdf8f3','#f4dcd6'][i];for(let X=0;X<vw+w;X+=w*2){const p=[];for(let j=0;j<=10;j++){const a=PI+PI*j/10;p.push([X+cos(a)*w,Y+sin(a)*w])}o.push(F(p,bg,1));strand(o,p,i%2?'iv':'saf',.9);o.push(K(X,Y-w*.45,1.4,i==1?'iv':'saf'))}}));
 
  /* общая нить через всю страницу */
- const dl=bare?{x:xl,y:P.y+P.h*.4}:dots[dots.length-1],dx0=bare?xl:dots[0].x,pts=[[x,y+r*1.0],[x+(small?r*.35:r*.6),y+r*1.08],[small?xr:x+r*1.2,H.y+H.h-50],[xr,A.y+60]];
- if(small)pts.push([xr,b.y-60]);else pts.push([xr,A.y+A.h*.12],[b.cx+amp,b.y+4]);
+ const dl=bare?{x:xl,y:P.y+P.h*.4}:dots[dots.length-1],dx0=bare?xl:dots[0].x,pts=[[x,y+r*1.0],[x+(small?r*.35:r*.6),y+r*1.08],...(small?[[xr+6,box($('#foot')).y-14],[xr+8,H.y+H.h-50]]:[[x+r*1.2,H.y+H.h-50]]),[xr,A.y+60]];
+ if(small)pts.push([xr+8,b.y-20]);else pts.push([xr,A.y+A.h*.2]);
  pts.push(...stem,[xl+(small?20:60),A.y+A.h-30],[xl,D.y+60],[xl+8,D.cy],[xl,D.y+D.h-40],[dx0-6,P.y+60]);
  dots.forEach((p,i)=>{pts.push([p.x,p.y]);if(dots[i+1])pts.push([p.x+(i%2?-9:9),(p.y+dots[i+1].y)/2])});
  pts.push([dl.x-4,dl.y+90],[xl,P.y+P.h-60],[xl,R.y+60]);
@@ -291,19 +329,19 @@ function bloom(v,now){
  if(now||still)o.forEach(s=>put(R,s));else{groups.push({y:0,dur:3200,delay:0,st:o,i:0,t:0,sec:R,guest:1});wake()}
  if(now)done(v)}
 function show(t,ok){$('#form').classList.add('off');$('#thanks').classList.remove('off');$('#msg').textContent=t;$('#send').classList.toggle('off',!ok);$('#redo').classList.toggle('off',ok===null)}
-const done=v=>show(!W.endpoint?'Это проба: таблица ещё не подключена, ответ сохранён только на этом устройстве.':v.yes?v.name+', ждём вас! Этот цветок ваш.':v.name+', спасибо, что ответили. Будем скучать.',true);
+const done=v=>show(!W.endpoint?t.trial:v.yes?t.ok(v.name):t.sad(v.name),true);
 const saved=()=>store('answer');
 async function post(v){
  if(!W.endpoint)return;                                                  // таблица ещё не подключена
  let id=store('id');if(!id){id=Date.now().toString(36)+random().toString(36).slice(2,12);store('id',id)}
- const res=await fetch(W.endpoint,{method:'POST',body:JSON.stringify({id,name:v.name,yes:v.yes}),signal:AbortSignal.timeout?.(20000)}),d=await res.json();
+ const res=await fetch(W.endpoint,{method:'POST',body:JSON.stringify({id,name:v.name,yes:v.yes,count:v.count,wish:v.wish}),signal:AbortSignal.timeout?.(20000)}),d=await res.json();
  if(!d.ok)throw Error('not saved')}
 $('#form').addEventListener('submit',async e=>{e.preventDefault();
- const v={name:guest,yes:e.submitter?.value!=='no'},t=Date.now();
- bloom(v);show('Вышиваем ваш ответ…',null);$('#hoop').scrollIntoView({behavior:still?'auto':'smooth',block:'center'});
- try{await post(v)}catch{return show('Ответ не отправился. Проверьте интернет, нажмите «Изменить ответ» и попробуйте ещё раз.',false)}
+ const yes=e.submitter?.value!=='no',v={name:guest,yes,count:yes?count:0,wish:$('#wish').value.trim()},t0=Date.now();
+ bloom(v);show(t.wait,null);$('#hoop').scrollIntoView({behavior:still?'auto':'smooth',block:'center'});
+ try{await post(v)}catch{return show(t.fail,false)}
  store('answer',v);done(v);
- if(v.yes)setTimeout(()=>{if(saved()?.yes)openField()},max(0,4600-(Date.now()-t)))});
+ if(v.yes)setTimeout(()=>{if(saved()?.yes)openField()},max(0,4600-(Date.now()-t0)))});
 $('#redo').onclick=()=>{store('answer',null);wipe();groups=groups.filter(G=>!G.guest);$('#thanks').classList.add('off');$('#send').classList.remove('off');$('#redo').classList.remove('off');$('#send').classList.add('off');$('#redo').classList.add('off');$('#form').classList.remove('off')};
 
 /* ---------- окно с именем ---------- */
@@ -312,7 +350,7 @@ function lock(){gate.hidden=false;void gate.offsetWidth;gate.classList.remove('o
 function unlock(){gate.classList.add('open');mainEl.inert=false;root.classList.remove('locked');setTimeout(()=>{if(gate.classList.contains('open'))gate.hidden=true},2500);
  if(!opened)setTimeout(()=>{opened=true;if(built)wake()},still?0:900)}
 gate.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const n=cleanName(who.value);
- if(!/\p{L}/u.test(n)){$('#err').textContent='Напишите, пожалуйста, своё имя';who.focus();return}
+ if(!/\p{L}/u.test(n)){$('#err').textContent=t.err;who.focus();return}
  $('#err').textContent='';guest=n;store('name',n);greet();who.blur();unlock()});
 $('#rename').onclick=()=>{lock();who.focus()};
 if(guest){gate.hidden=true;gate.classList.add('open');opened=true}else{history.scrollRestoration='manual';scrollTo(0,0);lock()}
@@ -342,7 +380,6 @@ for(const t of['pointerup','pointercancel'])fc.addEventListener(t,e=>{if(pen&&pe
 function show1(){const me=++demo;let i=0;const N=26,at=t=>[fw*(.14+.72*t),fh*.62-sin(t*PI*2)*fh*.09];pen=null;
  setTimeout(function go(){if(me!==demo)return;const[x,y]=at(i/N);if(!i)down(x,y);else draw(x,y);if(++i<=N)setTimeout(go,still?0:55);else pen=null},still?0:900)}
 function clear1(){demo++;pen=null;fq=[];fk.clearRect(0,0,fw,fh)}
-if(matchMedia('(hover:hover) and (pointer:fine)').matches)$('#fieldP').textContent='Нажмите на ткань или ведите по ней мышкой с зажатой кнопкой';
 function openField(){if(field.classList.contains('on'))return;fit();clear1();field.classList.remove('busy');field.classList.add('on');mainEl.inert=true;root.classList.add('locked');$('#back').focus({preventScroll:true});show1()}
 function closeField(){demo++;pen=null;field.classList.remove('on');mainEl.inert=false;root.classList.remove('locked');$('#send').focus({preventScroll:true})}
 $('#send').onclick=openField;$('#back').onclick=closeField;$('#undo').onclick=()=>{clear1();field.classList.remove('busy')};
@@ -350,12 +387,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&field.classList.contains('on
 addEventListener('resize',()=>{if(field.classList.contains('on'))fit()});
 
 /* касание ткани вышивает маленький цветок */
-let taps=0;$('main').addEventListener('click',e=>{if(e.target.closest('a,button,input,label,form')||taps>300||!secs)return;taps++;
+let taps=0;$('main').addEventListener('click',e=>{if(e.target.closest('a,button,input,textarea,label,form')||taps>300||!secs)return;taps++;
  const o=[];blossom(o,e.pageX,e.pageY,14+random()*10,5,[ROSE,BLUE,PEACH,CREAM][taps%4]);
  if(still)o.forEach(s=>put(secAt(e.pageY),s));else{groups.push({y:0,dur:700,delay:0,st:o,i:0,t:0,sec:secAt(e.pageY)});wake()}});
 
 let rt;addEventListener('resize',()=>{if(innerWidth!==width){clearTimeout(rt);rt=setTimeout(build,200)}});
-Promise.race([Promise.all([document.fonts.load('60px "Forum"','Имя27'),document.fonts.load('60px "Great Vibes"','Дониёр'),document.fonts.load('16px "Golos Text"','Имя')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(build);
+Promise.race([Promise.all([document.fonts.load('60px "Great Vibes"','Doniyor'),document.fonts.load('60px "Forum"','Имя27'),document.fonts.load('60px "Great Vibes"','Дониёр'),document.fonts.load('16px "Golos Text"','Имя')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(build);
 })();
 </script>
 </body>

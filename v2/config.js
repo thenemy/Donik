@@ -12,5 +12,10 @@ const WEDDING = {
     ['18:00', 'Сбор гостей'],
     ['19:00', 'Начало торжества']
   ],
+  /* песня для кнопки «Музыка»: положите mp3 в эту папку и напишите имя файла, например 'song.mp3'. Пусто: играет музыкальная шкатулка */
+  song: '',
+
+  /* то же самое для узбекской версии */
+  uz: { one: 'Doniyor', two: 'Laylo', address: 'Toshkent, Beruniy ko‘chasi, 12V', program: ['Mehmonlar yig‘ilishi', 'Tantananing boshlanishi'] },
   endpoint: ''   // версия для показа: ответы в таблицу не идут
 };

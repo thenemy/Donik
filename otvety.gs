@@ -1,5 +1,5 @@
 /** Ответы гостей: сайт → Google Таблица. */
-var SHEET = 'Гости', HEAD = ['Дата', 'Имя', 'Ответ', 'ID'], YES = 'Придёт', NO = 'Не придёт', LIMIT = 1000;
+var SHEET = 'Гости', HEAD = ['Дата', 'Имя', 'Ответ', 'ID', 'Гостей', 'Пожелание'], ID = 4, YES = 'Придёт', NO = 'Не придёт', LIMIT = 1000;
 
 /** Запусти один раз: создаст лист и попросит доступ. */
 function setup() { sheet_(); }
@@ -13,7 +13,8 @@ function doPost(e) {
     if (!id || !name) return json_({ ok: false });
     var lock = LockService.getScriptLock(); lock.waitLock(15000);
     try {
-      var sh = sheet_(), row = find_(sh, id), data = [new Date(), safe_(name), d.yes === true ? YES : NO, safe_(id)];
+      var sh = sheet_(), row = find_(sh, id), data = [new Date(), safe_(name), d.yes === true ? YES : NO, safe_(id),
+        d.yes === true ? Math.min(10, Math.max(1, Math.floor(Number(d.count)) || 1)) : 0, safe_(clean_(d.wish, 300))];
       if (row) sh.getRange(row, 1, 1, HEAD.length).setValues([data]);      // гость изменил ответ
       else if (sh.getLastRow() > LIMIT) return json_({ ok: false });
       else sh.appendRow(data);
@@ -31,13 +32,15 @@ function sheet_() {
     sh.setFrozenRows(1);
     sh.getRange('A2:A').setNumberFormat('dd.mm.yyyy hh:mm');
     sh.getRange('B2:B').setNumberFormat('@'); sh.getRange('D2:D').setNumberFormat('@');
-    sh.hideColumns(HEAD.length);
+    sh.hideColumns(ID);
+  } else if (sh.getRange(1, HEAD.length, 1, 1).getValues()[0][0] !== HEAD[HEAD.length - 1]) {
+    sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold').setBackground('#f0a92e');   // таблица из прошлой версии
   }
   return sh;
 }
 function find_(sh, id) {
   var n = sh.getLastRow(); if (n < 2) return 0;
-  var ids = sh.getRange(2, HEAD.length, n - 1, 1).getValues();
+  var ids = sh.getRange(2, ID, n - 1, 1).getValues();
   for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === id) return i + 2;
   return 0;
 }
