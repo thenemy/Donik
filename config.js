@@ -1,16 +1,4 @@
-/* ============ ДАННЫЕ СВАДЬБЫ: МЕНЯТЬ ТОЛЬКО ЗДЕСЬ ============ */
+/* Адрес скрипта таблицы, куда пишутся ответы гостей. Тексты, дата и место открытки в index.html */
 const WEDDING = {
-  one: 'Дониёр',
-  two: 'Лайло',
-  date: '2027-01-27',
-  start: '18:00',   // время начала; пусто = в календарь попадёт весь день
-  end: '',          // время конца, например '23:00'
-  place: 'Florensia',   // пусто = блок с местом скрыт
-  address: 'Ташкент, улица Беруний, 12В',
-  map: '',          // ссылка на карту; пусто = поиск по адресу
-  program: [            // пусто = скрыта
-    ['18:00', 'Сбор гостей'],
-    ['19:00', 'Начало торжества']
-  ],
-  endpoint: 'https://script.google.com/macros/s/AKfycbxSMxptGozsrI9jiewFJfFwf28KaxWQ5o2Id1OCxOGenLIk7hcEyZhUk8l-mg25zfOF/exec'   // таблица с ответами (см. ИНСТРУКЦИЯ.md)
+  endpoint: 'https://script.google.com/macros/s/AKfycbxSMxptGozsrI9jiewFJfFwf28KaxWQ5o2Id1OCxOGenLIk7hcEyZhUk8l-mg25zfOF/exec'
 };

@@ -5,11 +5,11 @@ var SHEET = 'Гости', HEAD = ['Дата', 'Имя', 'Ответ', 'ID', 'Г�
 function setup() { sheet_(); }
 
 /** Имена наружу не отдаём: ответы видны только в таблице. */
-function doGet() { return json_({ ok: true }); }
+function doGet() { return json_({ ok: true, v: 2 }); }
 
 function doPost(e) {
   try {
-    var d = JSON.parse(e.postData.contents), id = clean_(d.id, 40), name = clean_(d.name, 22);
+    var d = JSON.parse(e.postData.contents), id = clean_(d.id, 40), name = clean_(d.name, 60);
     if (!id || !name) return json_({ ok: false });
     var lock = LockService.getScriptLock(); lock.waitLock(15000);
     try {

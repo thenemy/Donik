@@ -2,352 +2,257 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Doniyor &amp; Laylo, 27.01.2027</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#97201d">
-<title>Дониёр и Лайло, 27 января 2027</title>
-<meta property="og:title" content="Дониёр и Лайло приглашают на свадьбу">
-<meta property="og:description" content="27 января 2027. Откройте, и узор начнёт вышиваться.">
+<meta name="description" content="Приглашаем вас на нашу свадьбу 27 января 2027 года">
+<meta property="og:title" content="Doniyor &amp; Laylo — приглашение на свадьбу">
+<meta property="og:description" content="27.01.27, ресторан «Florensiya»">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ded6c8">
 <script src="config.js"></script>
-<script src="stitch.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="preload" href="media/vibes-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--madder:#97201d;--cotton:#f2e5cb;--night:#17264a;--saffron:#f0a92e;--ink:#2b1712;--gut:clamp(3.4rem,14vw,11rem)}
-*{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
-body{font:400 1.0625rem/1.55 'Golos Text',system-ui,sans-serif;color:var(--cotton);background:var(--madder);overflow-x:hidden}
-section{position:relative;overflow:hidden;padding:clamp(5rem,14vh,9rem) var(--gut);
- background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.075) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.045) 0 1px,transparent 1px 3px)}
-section>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-section>:not(canvas){position:relative}
-.madder{background-color:var(--madder)}
-.cotton{background-color:var(--cotton);color:var(--ink)}
-.night{background-color:var(--night)}
-h2{font:400 clamp(2.1rem,7.6vw,4.6rem)/1.06 'Yeseva One',Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
-p{max-width:34ch;text-wrap:pretty}
-.lead{font-size:clamp(1.12rem,2.2vw,1.4rem);margin-top:1.4rem}
-.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-
-#hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;justify-items:center;gap:1.5rem;padding:max(1.5rem,env(safe-area-inset-top)) 1.25rem 3.2rem}
-#medal{align-self:center;width:min(92vw,66svh,680px);aspect-ratio:1}
-#hello{text-align:center;font-size:clamp(1.12rem,2.2vw,1.4rem);max-width:26ch;padding-right:0;min-height:3.1em}
-
-#word{display:grid;gap:2.5rem}
-#branch{height:clamp(420px,70vh,620px)}
-#date{min-height:92svh;display:grid;align-content:center;gap:2rem}
-#digits{height:clamp(230px,62vw,300px)}
-#date p{font-size:clamp(1.12rem,2.2vw,1.4rem)}
-#plan{display:grid;gap:4rem}
-ol{list-style:none;padding:0;margin-top:3rem;display:grid;gap:3.4rem}
-li{position:relative}
-li i{position:absolute;left:calc(var(--gut)*-.56);top:1.1rem;width:0;height:0}
-time{display:block;font:400 clamp(2rem,6vw,3.2rem)/1 'Yeseva One',Georgia,serif;color:var(--madder);font-variant-numeric:lining-nums}
-li span{display:block;margin-top:.45rem;font-size:1.15rem}
-.acts{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.8rem}
-.btn{font:600 1.0625rem/1.2 'Golos Text',system-ui,sans-serif;color:var(--cotton);background:var(--madder);border:0;border-radius:4px;padding:1.05rem 1.45rem;text-decoration:none;cursor:pointer;outline:1.5px dashed rgba(255,255,255,.55);outline-offset:-6px;transition:transform .15s}
-.btn:active{transform:scale(.97)}
-.btn:focus-visible,input:focus-visible{box-shadow:0 0 0 3px var(--saffron)}
-.btn.alt{background:var(--night)}
-#rsvp .btn{background:var(--cotton);color:var(--ink);outline-color:rgba(43,23,18,.45)}
-#rsvp .btn.quiet{background:none;color:var(--cotton);outline-color:rgba(255,255,255,.55)}
-#rsvp{display:grid;gap:2.2rem;padding-bottom:6rem}
-#hoop{width:min(100%,420px);aspect-ratio:1;justify-self:center}
-#form{display:grid;gap:1rem;justify-items:start}.link{font:inherit;color:inherit;background:none;border:0;padding:.7rem 0;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
-input{width:100%;font:400 1.2rem/1.2 'Golos Text',system-ui,sans-serif;color:var(--ink);background:var(--cotton);border:0;border-radius:4px;padding:1rem 1.1rem;outline:0}
-#rsvp .acts{margin-top:.5rem}
-#thanks{display:grid;gap:1.2rem;justify-items:start}
-.side{display:grid;gap:2rem}.swap{display:grid}.swap>*{grid-area:1/1;align-self:start}.off,.off *{visibility:hidden!important}
-#needle{position:absolute;left:0;top:0;width:14px;height:64px;margin:-9px 0 0 -7px;transform-origin:50% 9px;pointer-events:none;z-index:3;will-change:transform;opacity:0;transition:opacity .4s}
-/* ткань, на которой вышивает гость */
-#field{position:fixed;inset:0;z-index:8;overflow:hidden;background:var(--night);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px);clip-path:circle(0 at 50% 60%);visibility:hidden;transition:clip-path .8s cubic-bezier(.6,0,.2,1),visibility 0s .8s}
-#field.on{clip-path:circle(150% at 50% 60%);visibility:visible;transition:clip-path .8s cubic-bezier(.6,0,.2,1)}
-#field canvas{position:absolute;left:0;top:0;touch-action:none;cursor:crosshair}
-#field h2,#field p{position:absolute;left:0;right:0;margin:auto;padding:0 1.25rem;text-align:center;pointer-events:none;transition:opacity .5s}
-#field h2{top:max(2.2rem,env(safe-area-inset-top))}
-#field p{top:calc(max(2.2rem,env(safe-area-inset-top)) + clamp(3rem,10.5vw,6rem));font-size:1.12rem;max-width:30ch}
-#field.busy h2,#field.busy p{opacity:0}
-#field .bar{position:absolute;left:0;right:0;bottom:max(1.3rem,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:.8rem;pointer-events:none}
-#field .btn{pointer-events:auto;background:var(--cotton);color:var(--ink);outline-color:rgba(43,23,18,.45)}
-#field .btn.quiet{background:var(--madder);color:var(--cotton);outline-color:rgba(255,255,255,.55)}
-/* окно с именем: два полотна, сшитые посередине */
-html.locked{overflow:hidden}
-#gate{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:1.25rem;overflow:hidden}
-#gate b{position:absolute;top:0;bottom:0;width:50.1%;background:#17264a repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px);transition:transform 1.1s cubic-bezier(.7,0,.2,1) .45s}
-#gate b:first-child{left:0}#gate b:nth-child(2){right:0}
-#gate svg{position:absolute;top:0;left:50%;width:26px;height:100%;margin-left:-13px;transition:clip-path .6s ease-in;clip-path:inset(0)}
-#gate form{position:relative;width:min(100%,25rem);display:grid;gap:1.1rem;background:var(--cotton);color:var(--ink);padding:2.4rem 1.7rem 1.9rem;border-radius:5px;outline:2px dashed var(--madder);outline-offset:-10px;box-shadow:0 2px 0 rgba(0,0,0,.35);transition:opacity .3s,transform .3s}
-#gate label{font:400 clamp(1.9rem,8vw,2.5rem)/1.1 'Yeseva One',Georgia,serif}
-#gate input{background:#fffaf0;box-shadow:inset 0 0 0 2px var(--night)}
-#gate input:focus-visible{box-shadow:inset 0 0 0 2px var(--night),0 0 0 3px var(--saffron)}
-#gate .err{color:var(--madder);font-weight:600;min-height:1.55em;margin:-.5rem 0}
-#gate.open{pointer-events:none}
-#gate.open form{opacity:0;transform:scale(.96)}
-#gate.open svg{clip-path:inset(0 0 100% 0)}
-#gate.open b:first-child{transform:translateX(-101%)}#gate.open b:nth-child(2){transform:translateX(101%)}
-#gate[hidden]{display:none}
-@media(min-width:860px){
- #word{grid-template-columns:1fr 1fr;align-items:center}
- #branch{height:78vh}
- #digits{height:clamp(170px,19vw,300px)}
- #plan{grid-template-columns:1.1fr .9fr;align-items:end}
- #rsvp{grid-template-columns:1fr minmax(0,460px);column-gap:4rem;align-items:center}
- #hoop{width:100%}
-}
-@media(prefers-reduced-motion:reduce){#needle{display:none}.btn,#gate *,#field,#field *{transition:none!important}}
+@font-face{font-display:swap;font-family:GV;src:url(media/vibes-cyr.woff2) format("woff2");unicode-range:U+400-4FF}
+@font-face{font-display:swap;font-family:GV;src:url(media/vibes-lat.woff2) format("woff2");unicode-range:U+0-3FF,U+2000-2115}
+@font-face{font-display:swap;font-family:Tenor;src:url(media/tenor-cyr.woff2) format("woff2");unicode-range:U+400-4FF}
+@font-face{font-display:swap;font-family:Tenor;src:url(media/tenor-lat.woff2) format("woff2");unicode-range:U+0-3FF,U+2000-2115}
+/* taken from the couple's photos: umber shade, ivory dress, terracotta shirt; one palette in both themes */
+:root{color-scheme:light;--dark:#241a14;--ivory:#e9e2d6;--ink:#2a1e17;--terra:#a03f29;--sand:#d6bd9c}
+*{box-sizing:border-box;min-width:0}html.shut{overflow:hidden}
+body{margin:0;background:var(--dark);color:var(--ink);font:16.5px/1.6 Tenor,Georgia,serif;overflow-x:clip}
+h1,h2,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}p{text-wrap:pretty}img{display:block;max-width:100%}
+h2{font:400 clamp(50px,13.5vw,76px)/1.05 GV,cursive;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--terra);outline-offset:3px}.dk :focus-visible{outline-color:var(--sand)}
+.in{width:min(100% - 40px,1060px);margin-inline:auto}.c{text-align:center}
+.lt{background:var(--ivory);padding-block:clamp(64px,13vw,110px)}.dk{color:#f0e8da;background:var(--dark) 50% 50%/cover;padding-block:clamp(64px,13vw,110px);position:relative}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;border:1px solid var(--ink);background:var(--ink);color:#f0e8da;text-decoration:none;text-align:center;transition:background .25s}
+.btn:hover{background:var(--terra);border-color:var(--terra)}.btn.o{background:none;color:inherit}.btn.o:hover{background:#2a1e1714;border-color:currentColor}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.r{animation:r linear both;animation-timeline:view();animation-range:entry 5% entry 70%}@keyframes r{from{opacity:0;transform:translateY(30px)}}}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateL">
-  <b></b><b></b>
-  <svg aria-hidden="true"><defs><pattern id="z" width="26" height="22" patternUnits="userSpaceOnUse"><path d="M4 2 22 11M22 13 4 22" stroke="#f0a92e" stroke-width="3" stroke-linecap="round"/></pattern></defs><rect width="26" height="100%" fill="url(#z)"/></svg>
-  <form novalidate>
-    <label for="who" id="gateL">Как вас зовут?</label>
-    <input id="who" name="name" maxlength="22" autocomplete="name" enterkeyhint="go" required aria-describedby="err">
-    <p class="err" id="err" role="alert"></p>
-    <button class="btn">Открыть приглашение</button>
-  </form>
+
+<style>
+#env{position:fixed;inset:0;z-index:9;display:none;color:var(--ink)}.shut #env,.opening #env{display:block}
+#env canvas{position:absolute;inset:0;width:100%;height:100%}#env.flat,#env:not(.ready){background:#ded6c8}#env.flat canvas{display:none}#env:not(.flat) img{display:none}
+#env img{position:absolute;left:50%;top:62.8%;width:170px;transform:translate(-50%,-50%)}
+#open{position:absolute;inset:0;width:100%;border:0;background:none;padding:0;outline-offset:-10px}
+#ttl{position:absolute;left:0;right:0;top:15%;font:400 clamp(50px,min(14vw,9svh),92px)/1.02 GV,cursive;transition:opacity .35s;white-space:pre-line}
+#hint{position:absolute;left:0;right:0;top:calc(62.8% + 118px);line-height:1.35;white-space:pre-line;transition:opacity .35s}
+.opening #hint,.opening #ttl,.opening #env .lang{opacity:0}.opening #env{pointer-events:none}.opening #env.flat{opacity:0;transition:opacity .9s}
+.lang{display:flex}.lang button{border:0;background:none;min-width:44px;min-height:44px;font-size:15px;opacity:.75}.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+#env .lang{position:absolute;right:12px;top:8px;transition:opacity .3s}
+#ask{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:#2a1e1766;transition:opacity .5s,visibility .5s}
+#ask form{width:min(100%,370px);background:linear-gradient(100deg,#fbf8f1,#f3eee3);padding:34px 24px 26px;box-shadow:0 22px 50px #0006;text-align:center;transition:transform .5s}
+#ask label{display:block;font:400 clamp(42px,12vw,52px)/1 GV,cursive;margin-bottom:20px}#ask input{text-align:center;margin-bottom:0}#ask .btn{width:100%}#askErr{min-height:30px;padding:3px 0;color:var(--terra);font-size:15px}
+#env.named #ask{opacity:0;visibility:hidden}#env.named #ask form{transform:translateY(-16px)}#env:not(.named) #hint{opacity:0}#env:not(.named) .lang{z-index:2;color:#fff;opacity:1}
+</style>
+<script>document.documentElement.classList.add('shut')</script>
+<div id="env"><canvas id="gl"></canvas><img src="media/seal.webp" alt="" id="seal">
+  <button id="open" type="button"><span id="ttl" data-uz="Nikoh&#10;to‘yi">Свадебное&#10;приглашение</span><span id="hint"></span></button>
+  <div id="ask" role="dialog" aria-modal="true" aria-labelledby="askL"><form novalidate><label for="who" id="askL" data-uz="Ismingiz nima?">Как вас зовут?</label><input type="text" id="who" autocomplete="name" maxlength="60" enterkeyhint="go" aria-describedby="askErr"><p id="askErr" role="alert"></p><button class="btn" data-uz="Davom etish">Продолжить</button></form></div>
+  <div class="lang"><button type="button" data-l="ru" aria-pressed="true">Рус</button><button type="button" data-l="uz" aria-pressed="false">O‘zb</button></div>
 </div>
+
+<style>
+#hero{background-image:linear-gradient(#0000 55%,#241a14 97%),url(media/dark.webp);padding:0 0 30px;overflow:hidden}
+#hero .top{display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 14px 0 20px}
+#pics{position:relative;width:min(100%,calc(78svh - 60px),560px);margin:6px auto 0;aspect-ratio:390/428}
+#pola{position:absolute;left:3%;top:4%;width:68%;padding:3.4% 3.4% 14%;background:#f1ece2;transform:rotate(-6deg);box-shadow:0 18px 40px #0009,0 2px 5px #0006;border:0}
+#pola span{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#4a3a2e}#pola img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}#pola img.on{opacity:1}
+#pola span::after{content:"";position:absolute;inset:0;background:linear-gradient(150deg,#3b2b20,#6a5440);opacity:0;pointer-events:none}.opening #pola span::after{animation:dev 3.8s .9s ease-out both}@keyframes dev{from{opacity:1}}
+#strip{position:absolute;right:3.5%;top:14%;width:26.5%;padding:2% 2% 2.4%;display:grid;gap:5px;background:#f1ece2;transform:rotate(5deg);box-shadow:0 14px 30px #0009,0 2px 4px #0006}
+#strip button{border:0;padding:0;background:none;display:block;aspect-ratio:1/1.06;overflow:hidden}#strip img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.06);transition:filter .4s}#strip button:hover img,#strip [aria-pressed=true] img{filter:none}
+.opening #pola{animation:p1 1.6s 1.1s cubic-bezier(.2,.8,.2,1) both}.opening #strip{animation:p2 1.6s 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes p1{from{transform:translate(-12%,16%) rotate(-15deg)}}@keyframes p2{from{transform:translate(20%,-10%) rotate(16deg)}}
+#hero h1{font:400 clamp(66px,min(18.5vw,11.5svh),124px)/.92 GV,cursive;width:max-content;margin:22px auto 0}#hero h1 span{display:block}#hero h1 span+span{margin-left:.55em}
+#play{display:flex;align-items:center;gap:12px;margin:14px auto 0;border:0;background:none;min-height:48px;padding:0 12px}#play svg{width:40px;height:40px}#play circle{fill:none;stroke:#f0e8da55}#play circle+circle{stroke:var(--sand);stroke-width:2;stroke-dasharray:0 100;transform:rotate(-90deg);transform-origin:50% 50%}#play path{fill:#f0e8da}#play .b,#play[aria-pressed=true] .a{display:none}#play[aria-pressed=true] .b{display:inline}
+@media(min-width:900px){#hero .in{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:30px;min-height:calc(100svh - 110px)}#hero h1{font-size:clamp(100px,11vw,150px)}}
+</style>
+<header id="hero" class="dk">
+  <div class="top"><time datetime="2027-01-27">27.01.27</time><div class="lang"><button type="button" data-l="ru" aria-pressed="true">Рус</button><button type="button" data-l="uz" aria-pressed="false">O‘zb</button></div></div>
+  <div class="in">
+    <div id="pics"><div id="pola"><span><img class="on" src="media/ring.webp" alt="Рука невесты с кольцом на груди жениха"><img src="media/sunset.webp" alt="Силуэты пары со спины, они смотрят на закат"><img loading="lazy" src="media/pair.webp" alt="Силуэты пары со спины на светлом фоне"><img src="media/shoulder.webp" alt="Рука невесты с кольцом на плече жениха"></span></div>
+      <div id="strip"></div></div>
+    <div><h1 aria-label="Doniyor &amp; Laylo"><span>Doniyor</span><span>&amp; Laylo</span></h1>
+    <button id="play" type="button" aria-pressed="false"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27"/><circle id="ring" cx="28" cy="28" r="27" pathLength="100"/><path class="a" d="M23 18L39 28L23 38Z"/><path class="b" d="M20 19h5v18h-5zM31 19h5v18h-5z"/></svg><span id="pl">Включить музыку</span></button></div>
+  </div>
+</header>
 <main>
-<section id="hero" class="madder">
-  <h1 class="vh" id="names"></h1>
-  <div id="medal"></div>
-  <p id="hello" data-keep></p>
-</section>
-<section id="word" class="cotton">
-  <div data-keep>
-    <h2>Две нити стали одним узором</h2>
-    <p class="lead">Мы женимся! Без вас рисунок будет неполным, поэтому очень ждём вас рядом в этот день.</p>
-  </div>
-  <div id="branch"></div>
-</section>
-<section id="date" class="night">
-  <h2 class="vh">27 января 2027</h2>
-  <div id="digits" data-keep></div>
-  <p id="count" data-keep></p>
-</section>
-<section id="plan" class="cotton">
-  <div data-keep><h2 id="progT">Как пройдёт вечер</h2><ol id="prog"></ol></div>
-  <div data-keep>
-    <h2 id="place"></h2><p class="lead" id="addr"></p>
-    <div class="acts"><a class="btn" id="map" target="_blank" rel="noopener">Открыть карту</a><a class="btn alt" id="cal" target="_blank" rel="noopener">Добавить в календарь</a></div>
-  </div>
-</section>
-<section id="rsvp" class="madder">
-  <div class="side">
-    <h2 id="ask" data-keep></h2>
-    <div class="swap"><form id="form">
-      <p class="lead" style="margin:0">Если да, мы вышьем для вас цветок, а потом вы сможете вышивать сами.</p>
-      <div class="acts"><button class="btn" value="yes">Я приду</button><button class="btn quiet" value="no">Не смогу прийти</button></div>
-      <button class="link" id="rename" type="button">Исправить имя</button>
-    </form>
-    <div id="thanks" class="off" aria-live="polite"><p class="lead" id="msg" style="margin:0"></p><button class="btn" id="send" type="button">Вышивать цветы</button><button class="btn quiet" id="redo" type="button">Изменить ответ</button></div></div>
-  </div>
-  <div id="hoop"></div>
-</section>
+
+<style>
+#let{background:linear-gradient(var(--dark) 0 58%,var(--ivory) 58%);overflow:hidden;padding:26px 0 64px}
+#lb{position:relative;display:block;width:min(88vw,460px);aspect-ratio:1000/1080;margin:0 auto;border:0;background:none;padding:0;transform:rotate(4deg);transition:margin .9s cubic-bezier(.3,.7,.2,1);text-align:center}
+#lb::before{content:"";position:absolute;left:4%;right:4%;top:62%;bottom:2.5%;box-shadow:0 22px 44px #0007}
+#lb>img{position:absolute;left:0;width:100%}#lb .bk{top:0}#lb .ft{bottom:0}
+#card{position:absolute;left:6%;right:6%;top:45%;height:51%;background:linear-gradient(100deg,#fbf8f1,#f3eee3);box-shadow:0 2px 14px #0004;padding:6.5% 6% 0;transition:top 1.3s cubic-bezier(.3,.8,.25,1),height 1.3s cubic-bezier(.3,.8,.25,1),transform 1.3s;color:var(--ink)}
+#card b{display:block;font:400 clamp(35px,9.6vw,50px)/1 GV,cursive}#card span{display:block;font-size:clamp(14.5px,3.9vw,18px);line-height:1.42;margin:12px 0 8px}#card i{font:400 clamp(30px,8vw,42px)/1 GV,cursive;color:var(--terra)}
+#let.up #lb{margin-top:min(15vw,80px)}#let.up #card{top:-13%;height:100%;transform:rotate(-1.5deg)}
+#tap{display:block;text-align:right;color:#f0e8da;width:min(88vw,460px);margin:0 auto -84px;line-height:1.3;transition:opacity .4s;white-space:pre-line}#tap svg{display:block;margin:4px 34px 0 auto;width:54px;fill:none;stroke:currentColor;stroke-width:1.4}#let.up #tap{opacity:0}
+#place{padding-top:6px;margin-top:-1px;position:relative}#place .n{font-size:24px;line-height:1.25;margin-top:16px}#place .a{margin:4px 0 26px}#place .row{display:grid;gap:10px;max-width:440px;margin-inline:auto}
+</style>
+<section id="let"><span id="tap"><em style="font-style:normal" data-uz="Konvertga&#10;bosing">Нажмите&#10;на конверт</em><svg viewBox="0 0 54 34"><path d="M52 2C48 16 34 6 35 14C36 21 46 14 38 10C26 6 12 16 4 30M3 20L4 31L14 27"/></svg></span>
+  <button type="button" id="lb" aria-expanded="false"><img class="bk" loading="lazy" src="media/env-back.webp" alt=""><span id="card"><b data-uz="Aziz mehmonlar!">Дорогие гости!</b><span data-uz="Biz oila qurish arafasidamiz va bu quvonchli kunda sizni yonimizda ko‘rishni juda istaymiz. Sizni nikoh to‘yimizga taklif qilamiz.">Мы нашли друг друга и решили больше не расставаться. Будем счастливы, если в день нашей свадьбы вы будете рядом.</span><i>27.01.2027</i></span><img class="ft" loading="lazy" src="media/env-front.webp" alt=""></button></section>
+<section class="lt c" id="place"><div class="in r"><h2 data-uz="Manzil">Место встречи</h2><p class="n" data-uz="“Florensiya” restorani">Ресторан «Florensiya»</p><p class="a" data-uz="Toshkent, Beruniy ko‘chasi, 12V">Ташкент, улица Беруний, 12В</p>
+  <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Florensia%2C%20%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%91%D0%B5%D1%80%D1%83%D0%BD%D0%B8%D0%B9%2C%2012%D0%92" data-uz="Xaritada ko‘rish">Посмотреть на карте</a><a class="btn o" id="gcal" target="_blank" rel="noopener" href="#place" data-uz="Taqvimga qo‘shish">Добавить в календарь</a></div></div></section>
+
+<style>
+#prog{background-image:url(media/dark2.webp)}#prog ol{margin:34px 0 0 6px;border-left:1px solid #f0e8da88;display:grid;gap:34px;padding:6px 0 6px 28px}#prog li{position:relative;max-width:30em}
+#prog li::before{content:"";position:absolute;left:-33px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--sand)}
+#prog b{display:block;font:400 46px/1 GV,cursive;color:var(--sand)}#prog strong{display:block;font-weight:400;font-size:21px;line-height:1.3;margin:6px 0 2px}
+@media(min-width:900px){#prog ol{grid-template-columns:repeat(3,minmax(0,1fr));border-left:0;border-top:1px solid #f0e8da88;margin-left:0;padding:30px 0 0}#prog li::before{left:0;top:-35px}}
+#wide{height:min(82vw,86svh);overflow:hidden}#wide img{width:100%;height:100%;object-fit:cover;object-position:28% 20%}
+#det h2{margin-bottom:26px}#det ul{display:grid;gap:26px;max-width:34em}#det strong{display:block;font-weight:400;font-size:22px;color:var(--terra);line-height:1.3;margin-bottom:4px}
+#det figure{width:min(78vw,380px);margin:44px auto 0;padding:14px 14px 0;background:#f8f4ec;transform:rotate(3deg);box-shadow:0 14px 34px #2a1e1744,0 1px 4px #2a1e1733}#det figcaption{font:400 33px/1 GV,cursive;text-align:center;padding:16px 0 20px}
+@media(min-width:900px){#det .in{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}#det figure{margin-top:0}}
+</style>
+<section class="dk" id="prog"><div class="in"><h2 class="r" data-uz="Oqshom dasturi">Программа вечера</h2><ol>
+  <li class="r"><b>18:00</b><strong data-uz="Mehmonlar yig‘ilishi">Сбор гостей</strong><span data-uz="Diydorlashamiz va birga suratga tushamiz">Встречаемся, обнимаемся, делаем первые фото</span></li>
+  <li class="r"><b>19:00</b><strong data-uz="Tantananing boshlanishi">Начало торжества</strong><span data-uz="Hayotimizdagi eng hayajonli lahza">Самый волнительный момент, который мы хотим прожить вместе с вами</span></li>
+  <li class="r"><b data-uz="Butun oqshom">Весь вечер</b><strong data-uz="Dasturxon va raqslar">Ужин и танцы</strong><span data-uz="Iliq tilaklar, kulgi va sevimli qo‘shiqlar">Тёплые слова, смех и любимые песни</span></li></ol></div></section>
+<figure id="wide"><img loading="lazy" src="media/wide.webp" alt="Рука невесты с кольцом на плече жениха, крупный план"></figure>
+<section class="lt" id="det"><div class="in"><div class="r"><h2 data-uz="Biz uchun muhimi">Главное</h2><ul>
+  <li><strong data-uz="Eng yaxshi sovg‘a">Лучший подарок</strong><span data-uz="Bizga eng muhimi, shu kuni yonimizda bo‘lishingiz.">Для нас важнее всего, чтобы в этот день вы были рядом.</span></li>
+  <li><strong data-uz="Esdalik suratlar">Фото на память</strong><span data-uz="Baxtli lahzalarni suratga oling va biz bilan ulashing.">Снимайте счастливые моменты и делитесь ими с нами.</span></li>
+  <li><strong data-uz="Yaxshi kayfiyat">Хорошее настроение</strong><span data-uz="Tabassum va raqsga qulay poyabzal olib keling.">Возьмите с собой улыбку и обувь, в которой удобно танцевать.</span></li></ul></div>
+  <figure class="r"><img loading="lazy" src="media/pair.webp" alt="Силуэты пары со спины на светлом фоне"><figcaption data-uz="Biz va siz">Мы и вы</figcaption></figure></div></section>
+
+<style>
+#dress{background-image:url(media/dark.webp)}#dress .pp{max-width:560px;margin:0 auto;filter:none}#dress .pi{background:var(--ivory);color:var(--ink);padding:44px 22px 14px;text-align:center}#dress .pp img{width:100%;margin-top:-1px}
+#dress ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px auto 22px;max-width:400px;font-size:13.5px;line-height:1.25}#dress li i{display:block;aspect-ratio:1;background:var(--k);margin-bottom:8px}#dress p+p{margin-top:8px}
+#rsvp .t{margin:14px auto 30px;max-width:28em}#rsvp form,#done{max-width:520px;margin:0 auto}
+label.f,legend{display:block;font-size:18px;line-height:1.3;margin:0 0 8px;padding:0}
+input[type=text],textarea{width:100%;min-height:54px;padding:12px 14px;background:#f8f4ec;border:1px solid var(--ink);border-radius:0;margin-bottom:24px}textarea{min-height:96px;resize:vertical;display:block}
+fieldset{border:0;padding:0;margin:0 0 22px}.opt{display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer}.opt input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:1px solid var(--ink);border-radius:50%;flex:none}.opt input:checked{background:radial-gradient(var(--terra) 46%,#0000 50%)}
+.step{display:flex;align-items:center;gap:6px;margin-bottom:24px}.step button{width:48px;height:48px;border:1px solid var(--ink);background:none;font-size:22px;line-height:1}.step output{min-width:56px;text-align:center;font-size:26px}
+#rsvp .btn{width:100%}#err{min-height:26px;color:var(--terra);margin:-16px 0 10px;font-size:15px}
+#done{display:none}#done [hidden]{display:none}#say{font-size:20px;line-height:1.4}#done p{margin-bottom:14px}#done pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#f8f4ec;padding:18px;margin:0 0 14px;border:1px solid #2a1e1755}#done div{display:grid;gap:10px}
+#bye{padding:0 0 64px;text-align:center}#bye .ph{height:min(86vw,74svh);overflow:hidden;position:relative}#bye .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}#bye .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#3a211800 58%,#2f1d1599 80%,#241a14 98%)}
+#bye h2{margin-top:-46px;position:relative}#cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:420px;margin:26px auto 40px;font-size:14px}#cd b{display:block;font-weight:400;font-size:clamp(32px,9vw,42px);line-height:1.1;font-variant-numeric:tabular-nums;color:var(--sand)}
+#bye .s{font:400 clamp(42px,11.5vw,64px)/1.2 GV,cursive}
+</style>
+<section class="dk" id="dress"><div class="pp r"><div class="pi"><h2 data-uz="Kiyinish uslubi">Дресс-код</h2>
+  <ul><li><i style="--k:#a8432a"></i><span data-uz="Terrakota">Терракота</span></li><li><i style="--k:#cdb08c"></i><span data-uz="Qum rang">Песочный</span></li><li><i style="--k:#5f6540"></i><span data-uz="Zaytun rang">Оливковый</span></li><li><i style="--k:#3b2a22"></i><span data-uz="Shokolad">Шоколад</span></li></ul>
+  <p data-uz="Oqshom libosida keling. Istasangiz, bizning suratlarimizdagi iliq ranglardan birini tanlang.">Приходите в вечерних нарядах. Если захотите, выберите один из тёплых оттенков с наших фотографий.</p></div><img loading="lazy" src="media/torn.webp" alt=""></div></section>
+<section class="lt" id="rsvp"><div class="in"><div class="c"><h2 data-uz="Kelasizmi?">Вы придёте?</h2><p class="t" data-uz="Iltimos, oldindan javob bering, shunda har bir mehmonga joy hozirlaymiz.">Пожалуйста, ответьте заранее, чтобы мы приготовили место для каждого.</p></div>
+  <form id="f" novalidate><label class="f" for="name" data-uz="Ismingiz va familiyangiz">Ваше имя и фамилия</label><input type="text" id="name" autocomplete="name" maxlength="60"><p id="err" role="alert"></p>
+    <fieldset><legend data-uz="Biz bilan bo‘lasizmi?">Будете с нами?</legend><label class="opt"><input type="radio" name="go" id="yes" checked><span data-uz="Albatta, kelaman">Да, с радостью</span></label><label class="opt"><input type="radio" name="go" id="no"><span data-uz="Afsuski, kela olmayman">К сожалению, не смогу</span></label></fieldset>
+    <div id="cnt"><label class="f" id="cl" data-uz="Necha kishi bo‘lasiz?">Сколько вас будет?</label><div class="step" role="group" aria-labelledby="cl"><button type="button" id="minus" aria-label="−1">−</button><output id="num">1</output><button type="button" id="plus" aria-label="+1">+</button></div></div>
+    <label class="f" for="wish" data-uz="Kelin-kuyovga tilaklaringiz">Пожелание молодожёнам</label><textarea id="wish" maxlength="400"></textarea><button class="btn" data-uz="Javobni yuborish" id="go">Отправить ответ</button></form>
+  <div id="done"><p id="say" aria-live="polite"></p><pre id="msg"></pre><div><a class="btn" id="tg" target="_blank" rel="noopener" href="https://t.me/" data-uz="Telegram orqali yuborish">Отправить в Telegram</a><button type="button" class="btn o" id="copy">Скопировать</button><button type="button" class="btn o" id="back" data-uz="Javobni o‘zgartirish">Изменить ответ</button></div></div></div></section>
 </main>
-<div id="field" role="dialog" aria-modal="true" aria-labelledby="fieldT">
-  <canvas aria-hidden="true"></canvas>
-  <h2 id="fieldT">Теперь вы</h2>
-  <p id="fieldP">Коснитесь ткани или ведите по ней пальцем</p>
-  <div class="bar"><button class="btn quiet" id="undo" type="button">Начать заново</button><button class="btn" id="back" type="button">К приглашению</button></div>
-</div>
-<svg id="needle" viewBox="0 0 14 64" aria-hidden="true"><path d="M7 64 4.6 14Q4 2 7 1q3 1 2.4 13Z" fill="#e9edf2" stroke="#5d6672" stroke-width=".7"/><path d="M7 5v9" stroke="#39414d" stroke-width="1.5" stroke-linecap="round"/></svg>
+<footer class="dk" id="bye"><div class="ph"><img loading="lazy" src="media/bye.webp" alt="Пара со спины смотрит на заходящее солнце"></div><div class="in"><h2 id="see">До встречи через</h2><div id="cd"></div><p class="s">Doniyor &amp; Laylo</p></div></footer>
+<audio id="au" loop preload="none"></audio>
 <script>
-(()=>{
-const W=WEDDING,root=document.documentElement;
-let guest=store('name')||'';
+{
+/* Telegram жениха или невесты без @: тогда ответы гостей придут сразу им */
+const TELEGRAM='';
+const $=i=>document.getElementById(i),root=document.documentElement,all=(s,f)=>document.querySelectorAll(s).forEach(f);
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('wed27-'+k));localStorage.setItem('wed27-'+k,JSON.stringify(v))}catch{}return null},clean=v=>v.replace(/\s+/g,' ').trim().slice(0,60);
+let guest=store('name')||'',sent=store('reply'),say='';
+let lang='ru',n=1,playing=false;try{lang=localStorage.getItem('dl2-lang')||'ru'}catch{}
+const T={ru:{play:'Включить музыку',stop:'Выключить музыку',mon:'Январь 2027',w:'Пн Вт Ср Чт Пт Сб Вс',err:'Напишите, пожалуйста, имя',copy:'Скопировать',ok:'Скопировано',yes:'Приду на свадьбу 27.01.27',no:'К сожалению, не смогу прийти 27.01.27',cnt:'Нас будет',wish:'Пожелание',hint:g=>g+',\nнажмите на печать,\nчтобы открыть',wait:'Отправляем ваш ответ…',yesOk:g=>g+', спасибо! Ответ записан, ждём вас.',noOk:g=>g+', спасибо, что ответили. Нам будет вас не хватать.',fail:'Ответ не отправился. Попробуйте ещё раз или пришлите его жениху или невесте в Telegram:',trial:'Это проба: таблица не подключена, ответ не записан.'},
+uz:{play:'Musiqani yoqish',stop:'Musiqani o‘chirish',mon:'Yanvar 2027',w:'Du Se Cho Pa Ju Sha Ya',err:'Iltimos, ismingizni yozing',copy:'Nusxa olish',ok:'Nusxa olindi',yes:'27.01.27 kungi to‘yga kelaman',no:'Afsuski, 27.01.27 kuni kela olmayman',cnt:'Necha kishi',wish:'Tilak',hint:g=>g+',\nochish uchun\nmuhrga bosing',wait:'Javobingiz yuborilmoqda…',yesOk:g=>g+', rahmat! Javobingiz yozib olindi, sizni kutamiz.',noOk:g=>g+', javobingiz uchun rahmat. Sizni sog‘inamiz.',fail:'Javob yuborilmadi. Yana urinib ko‘ring yoki uni kelin yoki kuyovga Telegram orqali yuboring:',trial:'Bu sinov: jadval ulanmagan, javob yozilmadi.'}};
+all('[data-uz]',e=>e.dataset.ru=e.innerText||e.textContent);
+const pl=(k,a)=>a[{one:0,few:1}[new Intl.PluralRules('ru').select(k)]??2];
+function tick(){const ms=Date.UTC(2027,0,27,13)-Date.now(),uz=lang=='uz';if(ms<=0){$('cd').textContent='';$('see').textContent=uz?'Biz bilan bo‘lganingiz uchun rahmat!':'Спасибо, что вы с нами!';return}
+  const s=Math.floor(ms/1e3),v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60],n=uz?['kun','soat','daqiqa','soniya']:[pl(v[0],['день','дня','дней']),pl(v[1],['час','часа','часов']),pl(v[2],['минута','минуты','минут']),pl(v[3],['секунда','секунды','секунд'])];
+  $('see').textContent=uz?'To‘ygacha qoldi':'До встречи через';$('cd').innerHTML=v.map((x,i)=>`<span><b>${i?String(x).padStart(2,'0'):x}</b>${n[i]}</span>`).join('')}
+function draw(){const t=T[lang];root.lang=lang;all('[data-uz]',e=>{e.style.whiteSpace=/\n/.test(e.dataset[lang])?'pre-line':'';e.textContent=e.dataset[lang]});
+  all('[data-l]',b=>b.setAttribute('aria-pressed',b.dataset.l==lang));tick();$('pl').textContent=playing?t.stop:t.play;$('copy').textContent=t.copy;
+  $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&dates=20270127T130000Z/20270127T180000Z&ctz=Asia/Tashkent&text='+encodeURIComponent(lang=='uz'?'To‘y: Doniyor va Laylo':'Свадьба: Doniyor и Laylo')+'&location='+encodeURIComponent('Florensia, Ташкент, улица Беруний, 12В');
+  $('hint').textContent=guest?t.hint(guest):'';$('askErr').textContent=$('err').textContent='';
+  if($('done').style.display=='block')build()}
+all('[data-l]',b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('dl2-lang',lang)}catch{}draw()});
 
-/* ---------- тексты ---------- */
-$('#names').textContent=`${W.one} и ${W.two}`;
-const greet=()=>{$('#hello').textContent=(guest?guest+', приглашаем':'Приглашаем')+' вас на нашу свадьбу 27 января 2027 года';$('#ask').textContent=(guest?guest+', вы':'Вы')+' придёте?'};greet();
-if(!W.program.length){$('#progT').textContent='Сохраните этот день';$('#prog').remove()}
-if(!W.place){$('#place').remove();$('#addr').remove();$('#map').remove()}
-else{
-$('#place').textContent=W.place;$('#addr').textContent=W.address;
-$('#map').href=W.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(W.place+', '+W.address)}
-if(W.program.length)$('#prog').innerHTML=W.program.map(()=>'<li><i></i><time></time><span></span></li>').join('');
-document.querySelectorAll('#prog li').forEach((l,i)=>{l.children[1].textContent=W.program[i][0];l.children[2].textContent=W.program[i][1]});
-const utc=s=>new Date(W.date+'T'+s+':00+05:00').toISOString().replace(/[-:]|\.\d+/g,'');
-$('#cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`Свадьба: ${W.one} и ${W.two}`)+'&dates='+(W.start?utc(W.start)+'/'+utc(W.end||W.start):W.date.replace(/-/g,'')+'/'+new Date(Date.parse(W.date)+864e5).toISOString().slice(0,10).replace(/-/g,''))+(W.place?'&location='+encodeURIComponent(W.place+', '+W.address):'');
-{const today=Math.floor((Date.now()+5*36e5)/864e5),d=Date.parse(W.date)/864e5-today,
- w=['день','дня','дней'][d%10==1&&d%100!=11?0:d%10>1&&d%10<5&&(d%100<10||d%100>20)?1:2];
- $('#count').textContent=d>0?`Это среда. До встречи ${d} ${w}.`:d==0?'Это сегодня! Ждём вас.':'Спасибо, что были с нами.'}
+/* answer */
+const cnt=()=>{$('num').textContent=n;$('cnt').style.display=$('yes').checked?'':'none'};
+function build(){const t=T[lang],w=$('wish').value.trim(),y=$('yes').checked,m=[$('name').value.trim(),y?t.yes:t.no,y&&`${t.cnt}: ${n}`,w&&`${t.wish}: ${w}`].filter(Boolean).join('\n');$('msg').textContent=m;const g=$('name').value.trim();
+  $('say').textContent=say=='ok'?(y?t.yesOk(g):t.noOk(g)):t[say]||'';$('tg').hidden=$('copy').hidden=say!='fail';$('back').hidden=say=='wait';
+  $('tg').href=TELEGRAM?`https://t.me/${TELEGRAM}?text=${encodeURIComponent(m)}`:`https://t.me/share/url?url=${encodeURIComponent(m)}`}
+$('minus').onclick=()=>{n=Math.max(1,n-1);cnt()};$('plus').onclick=()=>{n=Math.min(10,n+1);cnt()};$('yes').onchange=$('no').onchange=cnt;
+$('f').onsubmit=e=>{e.preventDefault();if(!$('name').value.trim()){$('err').textContent=T[lang].err;$('name').focus();return}$('err').textContent='';
+  const y=$('yes').checked,v={name:clean($('name').value),yes:y,count:y?n:0,wish:$('wish').value.trim()};$('name').value=v.name;say='wait';done();$('rsvp').scrollIntoView({block:'start'});
+  post(v).then(ok=>{say=ok?'ok':'trial';guest=v.name;store('name',guest);if(ok)store('reply',v)},()=>{say='fail'}).then(build)};
+function done(){build();$('f').style.display='none';$('done').style.display='block'}
+/* один браузер = одна строка в таблице: повторный ответ заменяет прежний */
+async function post(v){if(!WEDDING.endpoint)return false;let id=store('id');if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,12);store('id',id)}
+  const r=await fetch(WEDDING.endpoint,{method:'POST',body:JSON.stringify({id,...v}),signal:AbortSignal.timeout?.(20000)}),d=await r.json();if(!d.ok)throw Error('not saved');return true}
+$('back').onclick=()=>{$('f').style.display='';$('done').style.display='none'};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent=T[lang].ok;setTimeout(()=>$('copy').textContent=T[lang].copy,1800)}catch{getSelection().selectAllChildren($('msg'))}};
 
-/* ---------- сцена ---------- */
-let opened=false,secs,groups,rope,ri,tip,intro,raf=0,last=0,width=0;
-const needle=$('#needle');
-const box=e=>{const r=e.getBoundingClientRect();return{x:r.left,y:r.top+scrollY,w:r.width,h:r.height,cx:r.left+r.width/2,cy:r.top+scrollY+r.height/2}};
-const secAt=y=>secs.find(s=>y>=s.y&&y<s.y+s.h)||secs[secs.length-1];
-const group=(y,dur,fn,delay=0)=>{const st=[];fn(st);const g={y,dur,delay,st,i:0,t:0,sec:secAt(y)};groups.push(g);return g};
-const put=(sec,s)=>sew(sec.k,s);
+/* music */
+const au=$('au');function mus(v){playing=v;$('play').setAttribute('aria-pressed',v);$('pl').textContent=T[lang][v?'stop':'play']}
+$('play').onclick=()=>{if(playing){au.pause();mus(false)}else{if(!au.src)au.src='media/music.mp3';au.play().then(()=>mus(true),()=>mus(false))}};
+au.ontimeupdate=()=>$('ring').style.strokeDasharray=`${au.currentTime/(au.duration||76)*100} 100`;
+if(sent){$('name').value=sent.name;$(sent.yes?'yes':'no').checked=true;n=sent.count||1;$('wish').value=sent.wish||'';say='ok';done()}
+/* имя спрашиваем первым; узнанного гостя сразу зовём к печати */
+const named=()=>{$('env').classList.add('named');$('open').inert=false;if(!sent)$('name').value=guest;draw()};
+all('main,header,footer',e=>e.inert=true);$('open').inert=true;
+$('who').value=guest||clean(new URLSearchParams(location.search).get('to')||'');
+$('ask').firstElementChild.onsubmit=e=>{e.preventDefault();const v=clean($('who').value);if(!/\p{L}/u.test(v)){$('askErr').textContent=T[lang].err;$('who').focus();return}guest=v;store('name',v);$('who').blur();named();$('open').focus({preventScroll:true})};
+cnt();if(guest)named();else draw();setInterval(tick,1000);
 
-function build(){
- width=innerWidth;const seen=scrollY;groups=[];rope=[];ri=0;
- secs=[...document.querySelectorAll('section')].map(el=>{
-  let cv=el.querySelector('canvas');if(!cv){cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');el.prepend(cv)}
-  const b=box(el),d=min(devicePixelRatio||1,innerWidth<860?2:1.5);cv.width=round(b.w*d);cv.height=round(b.h*d);
-  const k=cv.getContext('2d');k.setTransform(d,0,0,d,-b.x*d,-b.y*d);return{el,k,...b}});
- const [H,A,D,P,R]=secs,vw=H.w,small=vw<860,keep=[...document.querySelectorAll('[data-keep]')].map(box);
+/* photos: a frame of the strip goes into the big one */
+const P=[...document.querySelectorAll('#pola img')];let cur=0;
+function strip(){const o=[0,1,2,3].filter(i=>i!=cur);$('strip').innerHTML=o.map(i=>`<button type="button" data-p="${i}"><img src="${P[i].src}" alt=""></button>`).join('');$('strip').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-label',(lang=='uz'?'Kattalashtirish: ':'Показать крупно: ')+P[b.dataset.p].alt);b.onclick=()=>{P[cur].classList.remove('on');cur=+b.dataset.p;P[cur].classList.add('on');strip()}})}
+strip();
+/* letter: opens on tap, or by itself for a guest who scrolls past */
+const letter=v=>{$('let').classList.toggle('up',v);$('lb').setAttribute('aria-expanded',v)};let tm=0,seen=false;$('lb').onclick=()=>{seen=true;clearTimeout(tm);letter(!$('let').classList.contains('up'))};
+new IntersectionObserver(([e])=>{clearTimeout(tm);if(e.isIntersecting&&!seen&&!document.documentElement.classList.contains('shut'))tm=setTimeout(()=>{seen=true;letter(true)},2600)},{threshold:.6}).observe($('lb'));
 
- /* 1. медальон с именами */
- const m=box($('#medal')),r=m.w/2,ri0=r*.63,x=m.cx,y=m.cy,topY=y-ri0,rr=r*.05;
- const wave=(sx)=>smooth([[sx,y-r*.75],[x+(sx<x?-1:1)*(vw*.25+r*.35),y-r*1.0],[x+(sx<x?-1:1)*r*.45,y-r*.93],[x,topY]],7);
- group(H.y,900,o=>strand(o,wave(-10),'iv',3));group(H.y,900,o=>strand(o,wave(vw+10),'saf',3));
- group(H.y,900,o=>ring(o,x,y,ri0,ri0+rr,'iv',-PI/2,-PI*1.5),850);group(H.y,900,o=>ring(o,x,y,ri0,ri0+rr,'saf',-PI/2,PI/2),850);
- const n=20;for(let i=0;i<n;i++){const a=-PI/2+i*TAU/n,far=min(i,n-i)/(n/2);
-  group(H.y,420,o=>{petal(o,x+cos(a)*(ri0+rr*1.4),y+sin(a)*(ri0+rr*1.4),a,r*.29,r*.2,i%2?'ind':'saf',i%2?'sky':'red')},1200+far*900);
-  group(H.y,260,o=>{const b=a+PI/n;disc(o,x+cos(b)*r*.955,y+sin(b)*r*.955,r*.022,'iv');petal(o,x+cos(b)*r*.76,y+sin(b)*r*.76,b,r*.14,r*.05,'gr')},1500+far*900)}
- const nw=ri0*1.62,nh=ri0*.5,tmp=[],f1=lettering(tmp,W.one,0,0,nw,nh,'iv'),f2=lettering(tmp,W.two,0,0,nw,nh,'iv'),fs=min(f1,f2,nh*.86);
- group(H.y,1000,o=>lettering(o,W.one,x-nw/2,y-ri0*.17-nh,nw,nh,'iv',fs),700);
- group(H.y,500,o=>flower(o,x,y,ri0*.13,8,['saf',0,'red','iv']),1300);
- group(H.y,1000,o=>lettering(o,W.two,x-nw/2,y+ri0*.17,nw,nh,'iv',fs),1500);
- const c1=small?vw*.33:min(vw*.17,H.h*.36),c2=small?vw*.19:c1;
- [[0,H.y,c1],[vw,H.y,c1],[0,H.y+H.h,c2],[vw,H.y+H.h,c2]].forEach(([X,Y,q],i)=>{const g=group(H.y,1000,o=>rosette(o,X,Y,q,['ind','saf','iv']),1900+i*150);g.sec=H;g.st=g.st.filter(s=>s.x1>-9&&s.x1<vw+9&&s.y1>H.y-9&&s.y1<H.y+H.h+9)});
-
- /* 2. ветка граната: стебель вышивает сама нить */
- const b=box($('#branch')),g=parseFloat(getComputedStyle(A.el).paddingLeft),edge=g*.44,xr=vw-edge,xl=edge;
- const N=6,amp=min(b.w*.17,90),stem=[];for(let i=0;i<=N;i++)stem.push([b.cx+(i%2?1:-1)*amp*(i==0||i==N?.3:1),b.y+b.h*(.04+.92*i/N)]);
- for(let i=0;i<N;i++){const p=stem[i],q=i%2?1:-1,sx=p[0],sy=p[1],a=q>0?-.35:PI+.35,l=min(b.w*.2,92);
-  group(sy+30,900,o=>{
-   if(i%2==0){const px=sx+q*l*.95,py=sy-l*.12;strand(o,smooth([[sx,sy],[sx+q*l*.4,sy-l*.3],[px,py]],5),'gr',2.8);pome(o,px,py+l*.42,l*.43,PI/2)}
-   else{petal(o,sx,sy,a,l*1.05,l*.42,'gr','ind');flower(o,sx+cos(a)*l*1.4,sy+sin(a)*l*1.4,l*.38,7,['red','saf','ind','iv'])}
-   petal(o,sx,sy+8,a+q*.9,l*.7,l*.3,'gr');petal(o,sx,sy-6,PI-a,l*.62,l*.27,'ind','sky')},350)}
-
- /* 3. дата и снег из стежков */
- const d=box($('#digits'));
- group(d.y+d.h*.35,small?2200:2600,o=>{if(small){const h=d.h*.49,z=min(...['27.01','2027'].map(t=>lettering([],t,0,0,d.w,h,'saf')),h*1.3);lettering(o,'27.01',d.x,d.y,d.w,h,'saf',z);lettering(o,'2027',d.x,d.y+d.h*.51,d.w,h,'saf',z)}
-  else lettering(o,'27.01.2027',d.x,d.y,d.w,d.h,'saf',d.h*1.15)});
- const sn=min(90,D.w*D.h/9000|0);for(let i=0;i<sn;i++){const X=random()*vw,Y=D.y+30+random()*(D.h-60),z=3+random()*random()*13;
-  if(keep.some(k=>X>k.x-z-6&&X<k.x+k.w+z&&Y>k.y-z-6&&Y<k.y+k.h+z+6)||X<edge+22&&X>edge-22)continue;
-  group(Y,300,o=>{for(let j=0;j<3;j++){const a=j*PI/3+.2;o.push(S(X-cos(a)*z,Y-sin(a)*z,X+cos(a)*z,Y+sin(a)*z,z>8?'iv':'sky',z>8?1.8:1.4))}},random()*900)}
-
- /* 4. цветок у каждого часа */
- const dots=[...document.querySelectorAll('#prog i')].map(box),bare=!dots.length;
- dots.forEach((p,i)=>group(p.y,700,o=>flower(o,p.x,p.y,min(g*.36,34),[8,6,10,7][i%4],[['red','saf','ind','iv'],['ind','sky','saf','iv'],['saf','red','wine','iv'],['pink','red','gr','saf']][i%4]),250));
- {const q=small?vw*.36:min(vw*.13,190);if(small&&bare)group(P.y+P.h-q,1200,o=>rosette(o,vw-q*.35,P.y+P.h-q*.75,q,['red','saf','ind']));else if(!small)group(P.y+q*1.3,1200,o=>rosette(o,vw-q*.5,P.y+q*1.05,q,['red','saf','ind']))}
-
- /* 5. пяльцы */
- const h=box($('#hoop')),hr=h.w*.47;R.hoop={x:h.cx,y:h.cy,r:hr};
- group(h.y+h.h*.3,900,o=>{const n=32;for(let i=0;i<n;i++){const a=i*TAU/n;petal(o,h.cx+cos(a)*hr*.93,h.cy+sin(a)*hr*.93,a+PI,hr*.1,hr*.075,i%2?'saf':'pink')}},700);
-
- /* швы между лоскутами */
- secs.slice(0,-1).forEach((s,i)=>group(s.y+s.h-12,900,o=>{for(let X=-4,j=0;X<vw+8;X+=11,j++)o.push(S(X,s.y+s.h-(j%2?4:13),X+11,s.y+s.h-(j%2?13:4),i%2?'red':'iv',2.2))}));
-
- /* общая нить через всю страницу */
- const dl=bare?{x:xl,y:P.y+P.h*.4}:dots[dots.length-1],dx0=bare?xl:dots[0].x,pts=[[x,y+r*1.0],[x+(small?r*.35:r*.6),y+r*1.08],[small?xr:x+r*1.2,H.y+H.h-50],[xr,A.y+60]];
- if(small)pts.push([xr,b.y-60]);else pts.push([xr,A.y+A.h*.12],[b.cx+amp,b.y+4]);
- pts.push(...stem,[xl+(small?20:60),A.y+A.h-30],[xl,D.y+60],[xl+8,D.cy],[xl,D.y+D.h-40],[dx0-6,P.y+60]);
- dots.forEach((p,i)=>{pts.push([p.x,p.y]);if(dots[i+1])pts.push([p.x+(i%2?-9:9),(p.y+dots[i+1].y)/2])});
- pts.push([dl.x-4,dl.y+90],[xl,P.y+P.h-60],[xl,R.y+60]);
- if(small)pts.push([xl,h.y-70]);else pts.push([xl+10,R.y+R.h*.8],[g+80,R.y+R.h-46],[h.x-60,h.cy+hr*.8]);
- pts.push([h.cx-hr,h.cy]);
- const path=even(smooth(pts,2),4.2);for(let i=1;i<=hr*TAU/4.2;i++){const a=PI-i*4.2/hr;path.push([h.cx+cos(a)*hr,h.cy+sin(a)*hr])}
- const pal=[['iv','saf'],['red','ind'],['iv','saf'],['red','ind'],['iv','saf']];let ky=0;
- for(let i=1;i<path.length;i++){const[p,q]=[path[i-1],path[i]],a=atan2(q[1]-p[1],q[0]-p[0])+.75,s=secAt(q[1]),c=pal[secs.indexOf(s)][(i>>1)%2],w=3.6;
-  ky=max(ky,q[1]);rope.push({sec:s,ky,x:q[0],y:q[1],a,s:S(q[0]-cos(a)*w,q[1]-sin(a)*w,q[0]+cos(a)*w,q[1]+sin(a)*w,c,2.7)})}
- needle.style.opacity=0;
-
- /* после поворота экрана готовое не вышиваем заново */
- const line=still?1e9:built?seen+innerHeight*.5:-1;
- for(const G of groups)if(G.y<line){G.st.forEach(s=>put(G.sec,s));G.i=G.st.length}
- while(ri<rope.length&&rope[ri].ky<line){put(rope[ri].sec,rope[ri].s);ri++}
- groups=groups.filter(G=>G.i<G.st.length);intro=built||still?0:2700;built=true;
- const sv=saved();if(sv)bloom(sv,true);wake()}
-let built=false;
-
-function frame(t){
- const dt=last?min(250,max(1,t-last)):16;last=t;raf=0;const fr=dt/16.7;intro=max(0,intro-dt);
- const end=scrollY+innerHeight>=document.documentElement.scrollHeight-8,line=end?1e9:scrollY+innerHeight*.86;let busy=intro>0;
- for(const G of groups){if(G.y>line)continue;busy=true;G.t+=dt;const to=min(G.st.length,G.st.length*(G.t-G.delay)/G.dur);while(G.i<to)put(G.sec,G.st[G.i++])}
- groups=groups.filter(G=>G.i<G.st.length);
- if(!intro||scrollY>60){const rl=end?1e9:scrollY+innerHeight*.7;let k=0,left=0;
-  for(let j=ri;j<rope.length&&rope[j].ky<rl&&left<900*fr;j++)left++;
-  const cap=(2+left*.06)*fr;while(ri<rope.length&&rope[ri].ky<rl&&k<cap){put(rope[ri].sec,rope[ri].s);ri++;k++}
-  if(k){const q=rope[ri-1];needle.style.opacity=ri>=rope.length?0:1;const z=rope[min(rope.length-1,ri+4)],a=atan2(z.y-q.y,z.x-q.x)*57.3-90;tip=tip==null?a:tip+(((a-tip+540)%360)-180)*.18;
-   needle.style.transform=`translate(${q.x}px,${q.y}px) rotate(${tip}deg)`;busy=true}}
- if(busy)wake();else last=0}
-function wake(){if(opened&&!raf){raf=requestAnimationFrame(frame)}}
-addEventListener('scroll',wake,{passive:true});
-
-/* ---------- цветок гостя: одно имя всегда даёт один и тот же цветок ---------- */
-function wipe(){const{k,hoop:{x,y,r}}=secs[4];k.save();k.beginPath();k.arc(x,y,r*.8,0,TAU);k.clip();k.clearRect(x-r,y-r,r*2,r*2);k.restore()}
-function bloom(v,now){
- const R=secs[4],{x,y,r}=R.hoop,o=[];
- wipe();groups=groups.filter(G=>!G.guest);
- if(v.yes)guestFlower(o,v.name,x,y-r*.16,r*.5);
- else{strand(o,smooth([[x,y+r*.25],[x-r*.05,y],[x,y-r*.2]],5),'gr',3);for(const a of[-.35,0,.35])petal(o,x,y-r*.2,-PI/2+a,r*.34,r*.15,'saf','iv');petal(o,x-2,y+r*.1,-.5,r*.3,r*.13,'gr')}
- lettering(o,v.name,x-r*.64,y+r*.42,r*1.28,r*.24,'iv',r*.21);
- if(now||still)o.forEach(s=>put(R,s));else{groups.push({y:0,dur:2600,delay:0,st:o,i:0,t:0,sec:R,guest:1});wake()}
- if(now)done(v)}
-function show(t,ok){$('#form').classList.add('off');$('#thanks').classList.remove('off');$('#msg').textContent=t;$('#send').classList.toggle('off',!ok);$('#redo').classList.toggle('off',ok===null)}
-const done=v=>show(!W.endpoint?'Это проба: таблица ещё не подключена, ответ сохранён только на этом устройстве.':v.yes?v.name+', ждём вас! Этот цветок ваш.':v.name+', спасибо, что ответили. Будем скучать.',true);
-const saved=()=>store('answer');
-async function post(v){
- if(!W.endpoint)return;                                                  // таблица ещё не подключена
- let id=store('id');if(!id){id=Date.now().toString(36)+random().toString(36).slice(2,12);store('id',id)}
- const res=await fetch(W.endpoint,{method:'POST',body:JSON.stringify({id,name:v.name,yes:v.yes}),signal:AbortSignal.timeout?.(20000)}),d=await res.json();
- if(!d.ok)throw Error('not saved')}
-$('#form').addEventListener('submit',async e=>{e.preventDefault();
- const v={name:guest,yes:e.submitter?.value!=='no'},t=Date.now();
- bloom(v);show('Вышиваем ваш ответ…',null);$('#hoop').scrollIntoView({behavior:still?'auto':'smooth',block:'center'});
- try{await post(v)}catch{return show('Ответ не отправился. Проверьте интернет, нажмите «Изменить ответ» и попробуйте ещё раз.',false)}
- store('answer',v);done(v);
- if(v.yes)setTimeout(()=>{if(saved()?.yes)openField()},max(0,3600-(Date.now()-t)))});
-$('#redo').onclick=()=>{store('answer',null);wipe();groups=groups.filter(G=>!G.guest);$('#thanks').classList.add('off');$('#send').classList.remove('off');$('#redo').classList.remove('off');$('#send').classList.add('off');$('#redo').classList.add('off');$('#form').classList.remove('off')};
-
-/* ---------- окно с именем ---------- */
-const gate=$('#gate'),mainEl=$('main'),who=$('#who');
-function lock(){gate.hidden=false;void gate.offsetWidth;gate.classList.remove('open');mainEl.inert=true;root.classList.add('locked');who.value=guest||cleanName(new URLSearchParams(location.search).get('to')||'')}
-function unlock(){gate.classList.add('open');mainEl.inert=false;root.classList.remove('locked');setTimeout(()=>{if(gate.classList.contains('open'))gate.hidden=true},1700);
- if(!opened)setTimeout(()=>{opened=true;if(built)wake()},still?0:900)}
-gate.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const n=cleanName(who.value);
- if(!/\p{L}/u.test(n)){$('#err').textContent='Напишите, пожалуйста, своё имя';who.focus();return}
- $('#err').textContent='';guest=n;store('name',n);greet();who.blur();unlock()});
-$('#rename').onclick=()=>{lock();who.focus()};
-if(guest){gate.hidden=true;gate.classList.add('open');opened=true}else{history.scrollRestoration='manual';scrollTo(0,0);lock()}
-
-/* ---------- гость вышивает сам: касание = цветок, движение = ветка с цветами ---------- */
-const field=$('#field'),fc=field.querySelector('canvas'),fk=fc.getContext('2d');let fq=[],fr=0,fw=0,fh=0,pen=null,demo=0,turn=0;
-const FP=[['red','saf','iv','ind'],['saf','red','iv','wine'],['iv','pink','saf','red'],['sky','iv','saf','red'],['pink','iv','red','saf']];
-function fit(){const old=fc.width?Object.assign(document.createElement('canvas'),{width:fc.width,height:fc.height}):null,d=min(devicePixelRatio||1,innerWidth<860?2:1.5);
- if(old)old.getContext('2d').drawImage(fc,0,0);fw=innerWidth;fh=innerHeight;fc.width=round(fw*d);fc.height=round(fh*d);fc.style.width=fw+'px';fc.style.height=fh+'px';if(old)fk.drawImage(old,0,0);fk.setTransform(d,0,0,d,0,0)}
-function fsew(o,dur){if(still)return o.forEach(s=>sew(fk,s));fq.push({o,dur,i:0,t:0});fgo()}
-function fgo(){if(!fr)fr=requestAnimationFrame(t0=>{let p=t0;const step=t=>{const dt=min(120,max(1,t-p)||16);p=t;for(const q of fq){q.t+=dt;const to=min(q.o.length,q.o.length*q.t/q.dur);while(q.i<to)sew(fk,q.o[q.i++])}
-  fq=fq.filter(q=>q.i<q.o.length);fr=fq.length?requestAnimationFrame(step):0};step(t0)})}
-function plant(x,y,big){const o=[],R=big?30+random()*22:18+random()*12,p=FP[turn%FP.length];
- if(turn++%6==5)pome(o,x,y,R*.72,random()*TAU);
- else{const n=6+(random()*5|0),a=random()*TAU;if(big)for(let i=0;i<n;i++)petal(o,x+cos(a+(i+.5)*TAU/n)*R*.4,y+sin(a+(i+.5)*TAU/n)*R*.4,a+(i+.5)*TAU/n,R*.75,R*1.5/n,'gr');flower(o,x,y,R,n,p,a)}
- fsew(o,big?600:420)}
-function draw(x,y){const dx=x-pen.x,dy=y-pen.y,L=hypot(dx,dy);if(L<6)return;const a=atan2(dy,dx),o=[],n=max(1,round(L/6));
- for(let i=0;i<n;i++)o.push(S(pen.x+dx*i/n,pen.y+dy*i/n,pen.x+dx*(i+1)/n,pen.y+dy*(i+1)/n,'gr',3));
- pen.leaf+=L;pen.bud+=L;pen.x=x;pen.y=y;fsew(o,60);
- if(pen.leaf>34){pen.leaf=0;pen.side*=-1;fsew(petal([],x,y,a+pen.side*.95,24+random()*10,13,'gr',random()<.4?'sky':0),260)}
- if(pen.bud>96){pen.bud=0;const b=a-pen.side*1.35;fsew(strand([],smooth([[x,y],[x+cos(b)*14,y+sin(b)*14],[x+cos(b)*28,y+sin(b)*28]],5),'gr',2.6),90);plant(x+cos(b)*36,y+sin(b)*36)}}
-const down=(x,y)=>{pen={x,y,leaf:0,bud:40,side:1};plant(x,y,true)};
-fc.addEventListener('pointerdown',e=>{if(pen?.id!=null||e.button)return;demo++;field.classList.add('busy');try{fc.setPointerCapture(e.pointerId)}catch{}down(e.clientX,e.clientY);pen.id=e.pointerId});
-fc.addEventListener('pointermove',e=>{if(pen&&pen.id===e.pointerId)for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])draw(q.clientX,q.clientY)});
-for(const t of['pointerup','pointercancel'])fc.addEventListener(t,e=>{if(pen&&pen.id===e.pointerId)pen=null});
-/* сначала ткань показывает сама, как это работает */
-function show1(){const me=++demo;let i=0;const N=26,at=t=>[fw*(.14+.72*t),fh*.62-sin(t*PI*2)*fh*.09];pen=null;
- setTimeout(function go(){if(me!==demo)return;const[x,y]=at(i/N);if(!i)down(x,y);else draw(x,y);if(++i<=N)setTimeout(go,still?0:55);else pen=null},still?0:900)}
-function clear1(){demo++;pen=null;fq=[];fk.clearRect(0,0,fw,fh)}
-if(matchMedia('(hover:hover) and (pointer:fine)').matches)$('#fieldP').textContent='Нажмите на ткань или ведите по ней мышкой с зажатой кнопкой';
-function openField(){if(field.classList.contains('on'))return;fit();clear1();field.classList.remove('busy');field.classList.add('on');mainEl.inert=true;root.classList.add('locked');$('#back').focus({preventScroll:true});show1()}
-function closeField(){demo++;pen=null;field.classList.remove('on');mainEl.inert=false;root.classList.remove('locked');$('#send').focus({preventScroll:true})}
-$('#send').onclick=openField;$('#back').onclick=closeField;$('#undo').onclick=()=>{clear1();field.classList.remove('busy')};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&field.classList.contains('on'))closeField()});
-addEventListener('resize',()=>{if(field.classList.contains('on'))fit()});
-
-/* касание ткани вышивает маленький цветок */
-let taps=0;$('main').addEventListener('click',e=>{if(e.target.closest('a,button,input,label,form')||taps>300||!secs)return;taps++;
- const o=[],p=[['saf','iv','ind'],['sky','ind','iv'],['pink','iv','saf'],['red','saf','ind']][taps%4];flower(o,e.pageX,e.pageY,13+random()*12,5+random()*4|0,p,random()*3);
- if(still)o.forEach(s=>put(secAt(e.pageY),s));else{groups.push({y:0,dur:450,delay:0,st:o,i:0,t:0,sec:secAt(e.pageY)});wake()}});
-
-let rt;addEventListener('resize',()=>{if(innerWidth!==width){clearTimeout(rt);rt=setTimeout(build,200)}});
-Promise.race([Promise.all([document.fonts.load('60px "Yeseva One"','Имя27'),document.fonts.load('16px "Golos Text"','Имя')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(build);
-})();
+/* envelope: four flaps folded in one shader, so light and shadow move with the paper */
+const env=$('env'),cv=$('gl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let q=1,last=0,slow=0,t0=0,raf=0,lx=0,ly=0,tx=0,ty=0,gl,U,ready=false;
+const FS=`precision highp float;uniform vec2 R,Lp;uniform float dpr,Rs,glint;uniform vec4 A;uniform sampler2D rel,seal;
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float tri(vec2 p,vec2 a,vec2 b,vec2 c){vec2 e0=b-a,e1=c-b,e2=a-c,v0=p-a,v1=p-b,v2=p-c;vec2 q0=v0-e0*clamp(dot(v0,e0)/dot(e0,e0),0.,1.),q1=v1-e1*clamp(dot(v1,e1)/dot(e1,e1),0.,1.),q2=v2-e2*clamp(dot(v2,e2)/dot(e2,e2),0.,1.);float s=sign(e0.x*e2.y-e0.y*e2.x);vec2 d=min(min(vec2(dot(q0,q0),s*(v0.x*e0.y-v0.y*e0.x)),vec2(dot(q1,q1),s*(v1.x*e1.y-v1.y*e1.x))),vec2(dot(q2,q2),s*(v2.x*e2.y-v2.y*e2.x)));return -sqrt(d.x)*sign(d.y);}
+// screen point -> flat paper point; z = height over the envelope. hinge normal h points inward
+vec3 fold(vec2 s,vec2 h,float th){vec2 C=.5*R;float D=1.7*max(R.x,R.y);float o=h.x+h.y<0.?dot(R,-h):0.;float a=dot(s,h)+o,Ca=dot(C,h)+o;float c=cos(th),n=sin(th);float k=c*D+(a-Ca)*n;if(k<.02*D)return vec3(-1e4);float d=a*D/k,z=d*n;vec2 e=vec2(-h.y,h.x);float b=dot(C,e)+(dot(s,e)-dot(C,e))*(D-z)/D;return vec3(h*(d-o)+e*b,z);}
+float shape(int i,vec2 p){float r=min(R.x,R.y)*.055;vec2 a,b,c;float g=r*1.6;
+ if(i==0){a=vec2(-.02*R.x+r,-g);b=vec2(1.02*R.x-r,-g);c=vec2(.5*R.x,.665*R.y-r*1.2);}
+ else if(i==1){a=vec2(-.02*R.x+r,R.y+g);b=vec2(1.02*R.x-r,R.y+g);c=vec2(.5*R.x,.575*R.y+r);}
+ else if(i==2){a=vec2(-g,-.06*R.y);b=vec2(-g,1.06*R.y);c=vec2(.60*R.x-r,.625*R.y);}
+ else{a=vec2(R.x+g,-.06*R.y);b=vec2(R.x+g,1.06*R.y);c=vec2(.40*R.x+r,.625*R.y);}
+ return tri(p,a,b,c)-r;}
+void over(inout vec4 o,vec3 c,float a){o=vec4(mix(o.rgb,c,a),o.a+(1.-o.a)*a);}
+void shade(inout vec4 o,float a){o.rgb*=1.-a;o.a+=(1.-o.a)*a;}
+void flap(inout vec4 o,int i,vec2 s,vec2 h,float th,vec2 off,float tone,vec3 L){
+ float lift=sin(min(th,1.57));vec3 q=fold(s-vec2(5.,8.)*(1.+lift*7.),h,th);float ds=shape(i,q.xy);float sf=9.+lift*90.;if(q.x>-9e3)shade(o,(.42-.16*lift)*(1.-smoothstep(-sf*.35,sf,ds)));
+ q=fold(s,h,th);if(q.x<-9e3)return;float d=shape(i,q.xy);if(d>1.)return;float al=clamp(.5-d,0.,1.);
+ float ts=max(620.,min(R.x,R.y)*1.15);vec2 uv=(q.xy+off*ts)/ts;uv=abs(mod(uv,2.)-1.);vec2 sg=sign(mod((q.xy+off*ts)/ts,2.)-1.);
+ vec3 m=texture2D(rel,uv).rgb;vec2 n2=(m.xy*2.-1.)*sg;float bev=smoothstep(-7.,-1.,d);
+ vec2 e=vec2(.8,0.);vec2 gd=vec2(shape(i,q.xy+e.xy)-d,shape(i,q.xy+e.yx)-d)/.8;n2=n2*.34+gd*bev*.5;
+ vec3 v=vec3(n2,sqrt(max(.05,1.-dot(n2,n2))));vec2 eb=vec2(-h.y,h.x);float va=dot(v.xy,h),vb=dot(v.xy,eb),c=cos(th),sn=sin(th);vec3 N=vec3(h*(va*c-v.z*sn)+eb*vb,va*sn+v.z*c);
+ float nl=max(dot(N,L),0.);vec3 H=normalize(L+vec3(0,0,1));float sp=pow(max(dot(N,H),0.),22.);
+ vec2 lc=(s/R-vec2(.5,.42)-Lp*.25)*vec2(R.x/max(R.x,R.y),R.y/max(R.x,R.y))*1.55;float fall=1./(1.+1.1*dot(lc,lc));
+ vec3 alb=vec3(.405,.355,.312)*tone;vec3 col=alb*(nl*2.05*fall*vec3(1.08,1.,.84)+.36*m.z*vec3(.85,1.,.95))+vec3(1.,.93,.72)*sp*(.022+.04*glint)*fall*m.z;
+ col+=vec3(.10,.095,.08)*smoothstep(-2.2,-.8,d)*(.35+.65*fall);col*=1.+(hash(floor(s*1.5))-.5)*.05;over(o,pow(col,vec3(1./2.2)),al);}
+void main(){vec2 s=vec2(gl_FragCoord.x,R.y*dpr-gl_FragCoord.y)/dpr;vec4 o=vec4(0.);vec3 L=normalize(vec3(-.5+Lp.x*.8,-.55+Lp.y*.7,.70));
+ flap(o,2,s,vec2(1,0),A.z,vec2(.10,.35),.94,L);flap(o,3,s,vec2(-1,0),A.w,vec2(.62,.08),.94,L);flap(o,1,s,vec2(0,-1),A.y,vec2(.35,.72),1.,L);flap(o,0,s,vec2(0,1),A.x,vec2(.18,.55),1.06,L);
+ vec2 sc=vec2(.5*R.x,.628*R.y);float lift=sin(min(A.x,1.57));vec3 q=fold(s-vec2(6.,10.)*(1.+lift*7.),vec2(0,1),A.x);if(q.x>-9e3)shade(o,.6*(1.-.5*lift)*(1.-smoothstep(Rs*.78,Rs*(1.12+lift*.5),length(q.xy-sc))));
+ q=fold(s,vec2(0,1),A.x);if(q.x>-9e3){vec2 u=(q.xy-sc)/(2.*Rs*1.12)+.5;if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.){vec4 t=texture2D(seal,u);float g=exp(-pow((u.x+u.y*.55-.35-glint*1.6)*4.5,2.))*step(.001,glint);vec3 c=t.rgb*(.96+.35*g+.10*dot(Lp,vec2(-1.,-1.)))*(1.-.25*lift);over(o,c,t.a);}}
+ gl_FragColor=o;}`;
+function setup(){gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});if(!gl||!gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT).precision)return false;
+  const p=gl.createProgram();for(const [k,s] of[[gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return false}gl.attachShader(p,o)}
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))return false;gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(p,0,'p');const loc=gl.getAttribLocation(p,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  U=k=>gl.getUniformLocation(p,k);U.c={};for(const k of['R','Lp','dpr','Rs','glint','A','rel','seal'])U.c[k]=U(k);return true}
+function tex(unit,src,premul){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);const pot=(src.width&(src.width-1))==0;if(pot)gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,pot?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
+const E=(t,a,b)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+function frame(now,force){const t=force??(t0?(now-t0)/1000:-1);if(force==null){const dt=now-last;last=now;if(dt<400){slow=slow*.85+dt*.15;if(slow>36&&q>.45){q*=.75;slow=16}}}
+  const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,W*H>9e5?1.25:2)*q;if(cv.width!=Math.round(W*d)||cv.height!=Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+  gl.viewport(0,0,cv.width,cv.height);const s=now/1000;lx+=(tx-lx)*.06;ly+=(ty-ly)*.06;const c=U.c,M=1.62;
+  gl.uniform2f(c.R,W,H);gl.uniform1f(c.dpr,d);gl.uniform2f(c.Lp,Math.sin(s*.5)*.32+lx,Math.cos(s*.37)*.22+ly);gl.uniform1f(c.Rs,Math.min(96,Math.max(62,W*.185))*(t>=0?1-.05*Math.sin(Math.min(1,t/.35)*Math.PI):1));
+  gl.uniform1f(c.glint,t>=0?Math.min(1,t/.8):Math.max(0,(s%6-4.6)/1.4));gl.uniform4f(c.A,M*E(t,.35,2.1),M*E(t,1,2.6),M*E(t,1.35,3),M*E(t,1.45,3.1));gl.uniform1i(c.rel,0);gl.uniform1i(c.seal,1);gl.drawArrays(gl.TRIANGLES,0,3);
+  if(force==null){if(t>3.15){end();return}raf=requestAnimationFrame(frame)}}
+let over=false;function end(){if(over)return;over=true;cancelAnimationFrame(raf);env.remove();gl?.getExtension('WEBGL_lose_context')?.loseContext();setTimeout(()=>root.classList.remove('opening'),1200)}
+function flat(){env.classList.add('flat')}
+$('open').onclick=()=>{if(root.classList.contains('opening'))return;scrollTo(0,0);document.querySelectorAll('main,header,footer').forEach(e=>e.inert=false);root.classList.remove('shut');root.classList.add('opening');if(ready&&!still){t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);setTimeout(end,4600)}else{flat();setTimeout(end,900)}};
+addEventListener('pointermove',e=>{tx=(.5-e.clientX/innerWidth)*-.5;ty=(e.clientY/innerHeight-.5)*.5},{passive:true});
+const im=new Image();im.onload=async()=>{try{await $('seal').decode();if(!setup())return flat();const k=document.createElement('canvas');k.width=1024;k.height=3072;const x=k.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const s=x.getImageData(0,0,1024,3072).data,o=new ImageData(1024,1024),P=4*1024*1024;for(let i=0;i<P;i+=4){o.data[i]=s[i];o.data[i+1]=s[i+P];o.data[i+2]=s[i+2*P];o.data[i+3]=255}
+  tex(0,o);const z=document.createElement('canvas');z.width=z.height=512;const y=z.getContext('2d');y.drawImage($('seal'),0,0,512,512);tex(1,y.getImageData(0,0,512,512));ready=true;frame(1500,-1);env.classList.add("ready");window.__frame=(t,s)=>{cancelAnimationFrame(raf);frame(s||1500,t)};if(still)frame(1500,-1);else raf=requestAnimationFrame(frame)}catch(e){console.warn(e);flat()}};
+im.onerror=flat;im.src='media/paper.webp';
+}
 </script>
 </body>
 </html>
