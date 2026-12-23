@@ -12,5 +12,5 @@ const WEDDING = {
     ['18:00', 'Сбор гостей'],
     ['19:00', 'Начало торжества']
   ],
-  endpoint: ''      // адрес таблицы с ответами, заканчивается на /exec (см. ИНСТРУКЦИЯ.md)
+  endpoint: 'https://script.google.com/macros/s/AKfycbxBoP_aaPCqwjeHfkcxBiXTpjk8JxVlogfHnoiWUGnFyR3oT4xUIdb0i_5v1QzGNLhB/exec'   // таблица с ответами (см. ИНСТРУКЦИЯ.md)
 };
